@@ -8,7 +8,8 @@
    - Browsers block sound until the visitor interacts, so if autoplay
      is refused it starts on the first click, tap or key press.
    - A visitor who presses pause stays paused on later visits
-     (localStorage 'music' = 'off').
+     (localStorage 'np-music' = 'off'; the old 'music' key from the
+     previous background-music version is ignored and cleared).
    - The card in the bottom-left corner has play / pause, a seek bar
      and a minimise button; minimised, it becomes a round button.
      The navbar music button (home page) plays / pauses too.
@@ -22,6 +23,7 @@
   const ARTIST = 'thuy';
   const VOLUME = 0.5;
   const FADE_MS = 1200;
+  const MUSIC   = 'np-music';   // own key: a pause saved by the old player must not mute this one
 
   const t = s => window.I18N?.t?.(s) ?? s;
   const store = (kind, key, val) => {
@@ -37,6 +39,8 @@
     const s = Math.floor(sec % 60);
     return `${Math.floor(sec / 60)}:${s < 10 ? '0' : ''}${s}`;
   };
+
+  try { localStorage.removeItem('music'); } catch { /* storage blocked */ }
 
   /* ---------- audio ---------- */
   const audio = new Audio();
@@ -100,8 +104,8 @@
     fadeTo(0, () => audio.pause());
   }
   function toggle() {
-    if (audio.paused) { store('local', 'music', 'on'); play().catch(() => {}); }
-    else { store('local', 'music', 'off'); store('session', 'np-playing', '0'); pause(); }
+    if (audio.paused) { store('local', MUSIC, 'on'); play().catch(() => {}); }
+    else { store('local', MUSIC, 'off'); store('session', 'np-playing', '0'); pause(); }
   }
 
   /* ---------- paint ---------- */
@@ -179,7 +183,7 @@
     const stop = () => events.forEach(ev => window.removeEventListener(ev, go, true));
     const go = e => {
       if (card.contains(e.target) || fab.contains(e.target) || navBtn?.contains(e.target)) { stop(); return; }
-      if (!audio.paused || store('local', 'music') === 'off') { stop(); return; }
+      if (!audio.paused || store('local', MUSIC) === 'off') { stop(); return; }
       play().then(stop).catch(() => { /* not a real tap yet (e.g. a scroll): try the next one */ });
     };
     events.forEach(ev => window.addEventListener(ev, go, { capture: true, passive: true }));
@@ -215,7 +219,7 @@
         audio.load();
       }
 
-      if (store('local', 'music') === 'off') return;
+      if (store('local', MUSIC) === 'off') return;
       if (store('session', 'np-playing') === '0' && at > 0) return;   // paused on the last page
       play().catch(startOnFirstInteraction);              // autoplay refused: wait for a gesture
     })
