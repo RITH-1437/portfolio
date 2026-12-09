@@ -12,10 +12,28 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Resend API key is not configured' });
   }
 
-  const { name, email, subject, message } = req.body || {};
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
 
   if (!name || !email || !subject || !message) {
     return res.status(400).json({ error: 'Missing required fields' });
+  }
+
+  // Reject oversized inputs or control characters / header newlines
+  if (
+    name.length > 200 ||
+    email.length > 320 ||
+    subject.length > 200 ||
+    message.length > 10000 ||
+    /[\r\n]/.test(name) ||
+    /[\r\n]/.test(email) ||
+    /[\r\n]/.test(subject) ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
+    return res.status(400).json({ error: 'Invalid input fields' });
   }
 
   const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'nairithrin143@gmail.com';
@@ -43,16 +61,16 @@ export default async function handler(req, res) {
       }),
     });
 
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      console.error('Resend error:', result);
-      return res.status(response.status).json({ error: result?.message || 'Failed to send email' });
+      console.error('Resend error:', response.status, result);
+      return res.status(502).json({ error: 'Failed to send email' });
     }
 
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('send-email error:', err);
-    return res.status(500).json({ error: err.message || 'Internal server error' });
+    return res.status(500).json({ error: 'Internal server error' });
   }
 }

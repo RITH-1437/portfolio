@@ -35,6 +35,13 @@ const CONFIG = {
 /* ── Utility helpers ── */
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeHttpUrl = url => {
+  try {
+    const u = new URL(String(url), location.origin);
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
+  } catch { return ''; }
+};
 
 function debounce(fn, ms) {
   let t;
@@ -425,50 +432,54 @@ function createProjectCard(repo) {
   const title = details.title || repo.name.replace(/-|_/g, ' ');
   const description = details.description || repo.description || 'No description available.';
   const key = repo.name.toLowerCase();
-  const homepage = key in PROJECT_HOMEPAGES ? PROJECT_HOMEPAGES[key] : repo.homepage;
-  const hasHomepage = homepage && homepage.trim() !== '';
+  const rawHomepage = key in PROJECT_HOMEPAGES ? PROJECT_HOMEPAGES[key] : repo.homepage;
+  const homepage = rawHomepage && rawHomepage.trim() !== '' ? safeHttpUrl(rawHomepage.trim()) : '';
+  const hasHomepage = Boolean(homepage);
+  const repoUrl = safeHttpUrl(repo.html_url) || '#';
   const isFeatured = FEATURED_REPOS.includes(repo.name.toLowerCase());
   
   // Extract primary topics/languages for tech tags
   const topics = repo.topics || [];
   const techTags = details.tech
-    ? details.tech.map(t => `<span>${t}</span>`).join('')
+    ? details.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('')
     : topics.length > 0 
-    ? topics.slice(0, 5).map(t => `<span>${t}</span>`).join('')
-    : `<span>${language}</span>`;
+    ? topics.slice(0, 5).map(t => `<span>${escapeHtml(t)}</span>`).join('')
+    : `<span>${escapeHtml(language)}</span>`;
 
   // Format dates
   const updated = new Date(repo.updated_at);
   const formattedDate = updated.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit' });
+  const imgSrc = projectImageFor(repo);
+  const safeName = escapeHtml(repo.name);
 
   article.innerHTML = `
     <div class="project-img">
-      <img src="${projectImageFor(repo)}"
+      <img src="${escapeHtml(imgSrc)}"
            class="${PROJECT_IMAGES[repo.name.toLowerCase()] ? '' : 'project-img--gh-preview'}"
-           alt="${repo.name} preview"
+           alt="${safeName} preview"
            loading="lazy"
            width="600"
            height="340"
            onerror="this.onerror=null;this.src='${PROJECT_FALLBACK_IMG}';" />
-      <a href="${repo.html_url}" 
+      <a href="${escapeHtml(repoUrl)}" 
          target="_blank" 
          rel="noopener noreferrer" 
          class="project-gh-btn" 
-         aria-label="View ${repo.name} on GitHub">
+         aria-label="View ${safeName} on GitHub">
         <i class="fab fa-github" aria-hidden="true"></i>
       </a>
     </div>
     <div class="project-body">
       <div class="project-top">
         <div>
-          <span class="project-date">${formattedDate}</span>
-          <h3>${title}</h3>
+          <span class="project-date">${escapeHtml(formattedDate)}</span>
+          <h3>${escapeHtml(title)}</h3>
         </div>
         ${isFeatured
           ? '<span class="project-status project-status--live">Featured</span>'
-          : repo.stargazers_count > 0 ? `<span class="project-status project-status--live">★ ${repo.stargazers_count}</span>` : ''}
+          : repo.stargazers_count > 0 ? `<span class="project-status project-status--live">★ ${Number(repo.stargazers_count) || 0}</span>` : ''}
       </div>
-      <p>${description}</p>
+      <p>${escapeHtml(description)}</p>
       <div class="project-tech">
         ${techTags}
       </div>
@@ -476,14 +487,14 @@ function createProjectCard(repo) {
     ${hasHomepage || details.caseStudy ? `
       <div class="project-footer">
         ${hasHomepage ? `
-        <a href="${homepage}"
+        <a href="${escapeHtml(homepage)}"
            target="_blank"
            rel="noopener noreferrer"
            class="project-link">
           <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${details.caseStudy ? 'Live Site' : 'View Live Site'}
         </a>` : ''}
         ${details.caseStudy ? `
-        <a href="${details.caseStudy}" class="project-link project-link--case">
+        <a href="${escapeHtml(details.caseStudy)}" class="project-link project-link--case">
           <i class="fas fa-book-open" aria-hidden="true"></i> Case Study
         </a>` : ''}
       </div>
@@ -751,12 +762,14 @@ function showNotification(message, type = 'info') {
   n.setAttribute('aria-live', 'polite');
 
   const iconMap = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+  const safeType = Object.prototype.hasOwnProperty.call(iconMap, type) ? type : 'info';
   n.innerHTML = `
-    <i class="fas ${iconMap[type] || iconMap.info} notification-icon ${type}" aria-hidden="true"></i>
-    <span class="notification-text">${message}</span>
+    <i class="fas ${iconMap[safeType]} notification-icon ${safeType}" aria-hidden="true"></i>
+    <span class="notification-text"></span>
     <button class="notification-close" aria-label="Close notification">
       <i class="fas fa-times" aria-hidden="true"></i>
     </button>`;
+  n.querySelector('.notification-text').textContent = String(message ?? '');
 
   document.body.appendChild(n);
   requestAnimationFrame(() => n.classList.add('show'));
