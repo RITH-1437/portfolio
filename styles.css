@@ -2920,3 +2920,138 @@ html[lang="km"] .hero-role { font-family: 'Noto Sans Khmer', var(--font-mono); }
   [data-animate="fade-left"]:not(.is-visible),
   [data-animate="fade-right"]:not(.is-visible) { transform: translateY(20px); }
 }
+
+/* ============================================================
+   NOW PLAYING: floating song player (js/music.js)
+   ============================================================ */
+.np {
+  position: fixed;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 950;
+  width: min(320px, calc(100vw - 2 * var(--space-5) - 52px));  /* leaves room for back-to-top */
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.98);
+  transform-origin: bottom left;
+  transition: opacity var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease),
+              visibility 0s linear var(--dur-base);
+}
+.np.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.np-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 6px 12px;
+  border-bottom: 1px solid var(--clr-border);
+}
+.np-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--clr-text-2);
+}
+.np-label i { color: var(--clr-accent); }
+.np-min {
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--clr-text-2);
+  cursor: pointer;
+}
+.np-min:hover, .np-min:focus-visible { color: var(--clr-text); background: var(--clr-bg); }
+.np-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 12px;
+}
+.np-play {
+  flex: none;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  color: var(--clr-on-accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.np-play:hover { transform: scale(1.06); }
+.np-play:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 3px; }
+.np-play .fa-play { margin-left: 2px; }
+.np-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.np-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-artist { font-size: 0.75rem; color: var(--clr-text-2); }
+.np-progress { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.np-seek {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  accent-color: var(--clr-accent);
+  cursor: pointer;
+}
+.np-time {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--clr-text-2);
+  min-width: 3ch;
+}
+.np-fab .music-bars { display: none; }
+.np-fab.is-playing i { display: none; }
+.np-fab.is-playing .music-bars { display: flex; }
+
+.np-fab {
+  position: fixed;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 950;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--clr-border);
+  background: var(--clr-bg-card);
+  color: var(--clr-accent);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: opacity var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease),
+              border-color var(--dur-fast) var(--ease);
+}
+.np-fab:hover, .np-fab:focus-visible { border-color: var(--clr-accent); }
+.np-fab.is-open { opacity: 0; visibility: hidden; transform: scale(0.8); pointer-events: none; }
+
+html[lang="km"] .np-label { text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 480px) {
+  .np, .np-fab { left: var(--space-3); bottom: var(--space-3); }
+  .np { width: calc(100vw - 2 * var(--space-3) - 52px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np, .np-fab { transition: none; }
+}

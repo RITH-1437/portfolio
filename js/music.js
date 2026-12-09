@@ -1,26 +1,84 @@
 /* =============================================================
-   BACKGROUND MUSIC
-   Plays audio/girl-like-me-dont-cry.mp3 on a loop for as long as the
-   page is open. Browsers block sound until the visitor interacts, so
-   if autoplay is refused it starts on the first click, tap or key.
-   The navbar button plays / pauses it, and a visitor who pauses it
-   stays paused on later visits. If the file is missing, nothing shows.
+   NOW PLAYING: background song + floating mini player, every page
+   Plays audio/song.m4a ("girls like me don't cry" by thuy) on a loop.
+
+   - Keeps going across pages: the position and play state are saved
+     in sessionStorage, so opening a case study (or coming back)
+     continues the song where it was instead of starting over.
+   - Browsers block sound until the visitor interacts, so if autoplay
+     is refused it starts on the first click, tap or key press.
+   - A visitor who presses pause stays paused on later visits
+     (localStorage 'music' = 'off').
+   - The card in the bottom-left corner has play / pause, a seek bar
+     and a minimise button; minimised, it becomes a round button.
+     The navbar music button (home page) plays / pauses too.
+   - If the song file is missing, nothing shows.
    ============================================================= */
 (function () {
   'use strict';
 
-  const audio  = document.getElementById('bg-music');
-  const button = document.getElementById('music-toggle');
-  if (!audio || !button) return;
-
-  const VOLUME  = 0.5;
-  const FADE_MS = 1500;
-  const PREF    = 'music';            // localStorage: 'off' once the visitor pauses it
+  const SRC    = new URL('../audio/song.m4a', document.currentScript.src).href;
+  const TITLE  = "girls like me don't cry";
+  const ARTIST = 'thuy';
+  const VOLUME = 0.5;
+  const FADE_MS = 1200;
 
   const t = s => window.I18N?.t?.(s) ?? s;
-  const pref = () => { try { return localStorage.getItem(PREF); } catch { return null; } };
-  const savePref = v => { try { localStorage.setItem(PREF, v); } catch { /* storage blocked */ } };
+  const store = (kind, key, val) => {
+    try {
+      const s = kind === 'local' ? localStorage : sessionStorage;
+      if (val === undefined) return s.getItem(key);
+      s.setItem(key, val);
+    } catch { /* storage blocked */ }
+    return null;
+  };
+  const fmt = sec => {
+    if (!isFinite(sec)) return '0:00';
+    const s = Math.floor(sec % 60);
+    return `${Math.floor(sec / 60)}:${s < 10 ? '0' : ''}${s}`;
+  };
 
+  /* ---------- audio ---------- */
+  const audio = new Audio();
+  audio.loop = true;
+  audio.preload = 'none';
+  audio.src = SRC;
+
+  /* ---------- card + round button ---------- */
+  const card = document.createElement('aside');
+  card.className = 'np';
+  card.id = 'now-playing';
+  card.setAttribute('aria-label', t('Music player'));
+  card.innerHTML = `
+    <div class="np-head">
+      <span class="np-label"><i class="fas fa-headphones" aria-hidden="true"></i><span>On repeat</span></span>
+      <button type="button" class="np-min"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+    </div>
+    <div class="np-body">
+      <button type="button" class="np-play"><i class="fas fa-play" aria-hidden="true"></i></button>
+      <div class="np-info">
+        <span class="np-title">${TITLE}</span>
+        <span class="np-artist">${ARTIST}</span>
+        <div class="np-progress">
+          <input class="np-seek" type="range" min="0" max="1000" value="0" step="1" />
+          <span class="np-time" aria-hidden="true">0:00</span>
+        </div>
+      </div>
+    </div>`;
+
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'np-fab';
+  fab.setAttribute('aria-controls', 'now-playing');
+  fab.innerHTML = '<i class="fas fa-headphones" aria-hidden="true"></i><span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+
+  const navBtn  = document.getElementById('music-toggle');
+  const playBtn = card.querySelector('.np-play');
+  const minBtn  = card.querySelector('.np-min');
+  const seek    = card.querySelector('.np-seek');
+  const timeEl  = card.querySelector('.np-time');
+
+  /* ---------- volume fade ---------- */
   let fadeId = 0;
   function fadeTo(vol, done) {
     cancelAnimationFrame(fadeId);
@@ -34,50 +92,129 @@
     fadeId = requestAnimationFrame(step);
   }
 
-  function paint() {
-    const playing = !audio.paused;
-    button.classList.toggle('is-playing', playing);
-    button.setAttribute('aria-pressed', String(playing));
-    button.setAttribute('aria-label', t(playing ? 'Pause background music' : 'Play background music'));
-  }
-
   function play() {
     audio.volume = 0;
-    return audio.play().then(() => { fadeTo(VOLUME); paint(); });
+    return audio.play().then(() => fadeTo(VOLUME));
   }
-
   function pause() {
-    fadeTo(0, () => { audio.pause(); paint(); });
+    fadeTo(0, () => audio.pause());
+  }
+  function toggle() {
+    if (audio.paused) { store('local', 'music', 'on'); play().catch(() => {}); }
+    else { store('local', 'music', 'off'); store('session', 'np-playing', '0'); pause(); }
   }
 
-  /* Wait for the first interaction, then start (unless that interaction was the button) */
+  /* ---------- paint ---------- */
+  function paint() {
+    const playing = !audio.paused;
+    const label = t(playing ? 'Pause music' : 'Play music');
+    playBtn.innerHTML = `<i class="fas fa-${playing ? 'pause' : 'play'}" aria-hidden="true"></i>`;
+    playBtn.setAttribute('aria-label', label);
+    fab.classList.toggle('is-playing', playing);
+    card.classList.toggle('is-playing', playing);
+    if (navBtn) {
+      navBtn.classList.toggle('is-playing', playing);
+      navBtn.setAttribute('aria-pressed', String(playing));
+      navBtn.setAttribute('aria-label', label);
+    }
+    minBtn.setAttribute('aria-label', t('Minimize music player'));
+    fab.setAttribute('aria-label', t('Show music player'));
+    seek.setAttribute('aria-label', t('Song position'));
+    card.setAttribute('aria-label', t('Music player'));
+  }
+
+  function paintTime() {
+    const d = audio.duration, c = audio.currentTime;
+    if (!seeking && isFinite(d) && d > 0) seek.value = Math.round((c / d) * 1000);
+    timeEl.textContent = fmt(c);
+    seek.setAttribute('aria-valuetext', `${fmt(c)} / ${fmt(d)}`);
+  }
+
+  /* ---------- open / minimise ---------- */
+  let open = false;
+  function setOpen(next, { save = true, focus = false } = {}) {
+    open = next;
+    card.classList.toggle('is-open', open);
+    fab.classList.toggle('is-open', open);
+    card.inert = !open;
+    fab.setAttribute('aria-expanded', String(open));
+    if (save) store('local', 'np', open ? 'open' : 'closed');
+    if (focus) (open ? minBtn : fab).focus({ preventScroll: true });
+  }
+
+  /* ---------- seeking ---------- */
+  let seeking = false;
+  seek.addEventListener('input', () => {
+    seeking = true;
+    if (isFinite(audio.duration)) timeEl.textContent = fmt((seek.value / 1000) * audio.duration);
+  });
+  seek.addEventListener('change', () => {
+    seeking = false;
+    if (audio.readyState === 0) audio.load();
+    const apply = () => { audio.currentTime = (seek.value / 1000) * audio.duration; };
+    if (isFinite(audio.duration)) apply();
+    else audio.addEventListener('loadedmetadata', apply, { once: true });
+  });
+
+  /* ---------- keep the place across pages ---------- */
+  let lastSave = 0;
+  function savePlace(force) {
+    const now = Date.now();
+    if (!force && now - lastSave < 1000) return;
+    lastSave = now;
+    store('session', 'np-time', String(audio.currentTime || 0));
+    store('session', 'np-playing', audio.paused ? '0' : '1');
+  }
+  audio.addEventListener('timeupdate', () => { paintTime(); savePlace(false); });
+  audio.addEventListener('play', () => { paint(); savePlace(true); });
+  audio.addEventListener('pause', () => { paint(); });
+  audio.addEventListener('loadedmetadata', paintTime);
+  window.addEventListener('pagehide', () => savePlace(true));
+
+  /* Start on the first interaction (unless that interaction was one of our buttons) */
   function startOnFirstInteraction() {
     const events = ['pointerdown', 'keydown', 'touchstart'];
     const go = e => {
       events.forEach(ev => window.removeEventListener(ev, go, true));
-      if (button.contains(e.target)) return;           // the button handles its own click
-      if (audio.paused && pref() !== 'off') play().catch(() => {});
+      if (card.contains(e.target) || fab.contains(e.target) || navBtn?.contains(e.target)) return;
+      if (audio.paused && store('local', 'music') !== 'off') play().catch(() => {});
     };
     events.forEach(ev => window.addEventListener(ev, go, { capture: true, passive: true }));
   }
 
-  button.addEventListener('click', () => {
-    if (audio.paused) { savePref('on'); play().catch(() => {}); }
-    else { savePref('off'); pause(); }
-  });
-  audio.addEventListener('play', paint);
-  audio.addEventListener('pause', paint);
+  /* ---------- wire up ---------- */
+  playBtn.addEventListener('click', toggle);
+  navBtn?.addEventListener('click', toggle);
+  minBtn.addEventListener('click', () => setOpen(false, { focus: true }));
+  fab.addEventListener('click', () => setOpen(true, { focus: true }));
   document.addEventListener('langchange', paint);
 
-  // Only show the control once we know the song file is there.
-  fetch(audio.currentSrc || audio.getAttribute('src'), { method: 'HEAD' })
+  // Only show anything once we know the song file is there.
+  fetch(SRC, { method: 'HEAD' })
     .then(res => {
       if (!res.ok) return;
-      button.hidden = false;
+      document.body.append(card, fab);
+      if (navBtn) navBtn.hidden = false;
       paint();
-      window.dispatchEvent(new Event('resize'));       // let the navbar pill re-measure
-      if (pref() === 'off') return;
-      play().catch(startOnFirstInteraction);           // autoplay refused: wait for a gesture
+      window.dispatchEvent(new Event('resize'));          // let the navbar pill re-measure
+
+      const savedOpen = store('local', 'np');
+      setOpen(savedOpen ? savedOpen === 'open' : window.matchMedia('(min-width: 769px)').matches, { save: false });
+
+      // Continue from where the previous page left off
+      const at = parseFloat(store('session', 'np-time'));
+      if (at > 0) {
+        audio.preload = 'metadata';
+        audio.addEventListener('loadedmetadata', () => {
+          audio.currentTime = Math.min(at, audio.duration - 0.5);
+          paintTime();
+        }, { once: true });
+        audio.load();
+      }
+
+      if (store('local', 'music') === 'off') return;
+      if (store('session', 'np-playing') === '0' && at > 0) return;   // paused on the last page
+      play().catch(startOnFirstInteraction);              // autoplay refused: wait for a gesture
     })
     .catch(() => { /* offline or file missing: stay silent */ });
 })();
