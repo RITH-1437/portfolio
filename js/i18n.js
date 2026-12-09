@@ -244,6 +244,10 @@ const KM = {
   'Previous photo': 'រូបថតមុន',
   'Next photo': 'រូបថតបន្ទាប់',
   'Close': 'បិទ',
+
+  /* ── Music ── */
+  'Play background music': 'ចាក់តន្ត្រីផ្ទៃខាងក្រោយ',
+  'Pause background music': 'ផ្អាកតន្ត្រីផ្ទៃខាងក្រោយ',
   "I'm open to full-time roles, freelance projects, and collaboration. Whether you have a specific idea or just want to connect — reach out.":
     'ខ្ញុំត្រៀមខ្លួនសម្រាប់ការងារពេញម៉ោង គម្រោង freelance និងកិច្ចសហការ។ មិនថាអ្នកមានគំនិតច្បាស់លាស់ ឬគ្រាន់តែចង់ស្គាល់គ្នា — សូមទាក់ទងមក។',
   'Email': 'អ៊ីមែល',

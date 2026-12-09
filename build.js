@@ -239,8 +239,8 @@ fs.mkdirSync(outputDir, { recursive: true });
 fs.copyFileSync(path.join(root, 'index.html'), path.join(outputDir, 'index.html'));
 console.log('✓ Copied index.html');
 
-// Minify root CSS & JS into dist/
-for (const file of ['styles.css', 'i18n.js', 'script.js', 'hero-badge.js', 'blog-wheel.js']) {
+// Minify root CSS into dist/ (page scripts live in js/, minified below)
+for (const file of ['styles.css']) {
     if (fs.existsSync(path.join(root, file))) {
         writeMinified(file, `dist/${file}`);
     } else {
@@ -259,8 +259,8 @@ for (const file of ['robots.txt', 'sitemap.xml']) {
     }
 }
 
-// Copy asset folders (images & assets verbatim; projects minifies CSS/JS)
-for (const dir of ['images', 'assets']) {
+// Copy asset folders (images, assets & audio verbatim; js and projects minify CSS/JS)
+for (const dir of ['images', 'assets', 'audio']) {
     const src = path.join(root, dir);
     if (!fs.existsSync(src)) {
         console.log(`⚠ Skipped ${dir}/ (not found)`);
@@ -268,6 +268,12 @@ for (const dir of ['images', 'assets']) {
     }
     fs.cpSync(src, path.join(outputDir, dir), { recursive: true });
     console.log(`✓ Copied ${dir}/`);
+}
+
+const jsDir = path.join(root, 'js');
+if (fs.existsSync(jsDir)) {
+    copyDirWithMinification(jsDir, path.join(outputDir, 'js'), 'js');
+    console.log('✓ Processed js/ (page scripts minified)');
 }
 
 const projectsDir = path.join(root, 'projects');

@@ -22,6 +22,8 @@
   const buttons = items.map(li => li.querySelector('.blog-photo-btn'));
   const counter = section.querySelector('.blog-counter-now');
   const ring    = section.querySelector('.blog-ring-fill');
+  const head    = section.querySelector('.blog-head');
+  const countEl = section.querySelector('.blog-counter');
   const dialog  = document.querySelector('.blog-lightbox');
   const count   = items.length;
   const step    = 360 / count;
@@ -58,6 +60,21 @@
   wheelOn = true;
   section.classList.add('blog--wheel');
   if (ring) ring.style.strokeDasharray = RING.toFixed(2);
+
+  /* Centre the top photo in the space between the heading and the counter,
+     and cap the photo size so it always fits there (any screen shape). */
+  function layout() {
+    if (!head || !countEl) return;
+    const top = head.offsetTop + head.offsetHeight;      // layout boxes, unaffected by reveal transforms
+    const bottom = countEl.offsetTop;
+    const room = Math.max(0, bottom - top - 24);
+    wheel.style.setProperty('--wheel-y', `${Math.round((top + bottom) / 2)}px`);
+    wheel.style.setProperty('--card-fit', `${Math.max(90, Math.floor(room / 1.3 / 1.1))}px`);
+  }
+  layout();
+  window.addEventListener('resize', layout);
+  document.fonts?.ready.then(layout);
+  document.addEventListener('langchange', () => requestAnimationFrame(layout));
 
   /* ---------- drawing ---------- */
   function render() {
