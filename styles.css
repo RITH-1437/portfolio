@@ -545,6 +545,51 @@ main:focus { outline: none; }
   background-clip: text;
 }
 
+.wave {
+  display: inline-block;
+  font-size: 0.8em;
+  transform-origin: 70% 70%;
+  animation: wave-hand 2.4s ease-in-out 0.6s infinite;
+}
+@keyframes wave-hand {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave { animation: none; }
+}
+
+.hero-desc strong { color: var(--clr-text); font-weight: 600; }
+
+/* Services chips under the hero intro */
+.hero-services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: calc(var(--space-6) * -0.5) 0 var(--space-6);
+  padding: 0;
+}
+.hero-services-list a {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--clr-text-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 100px;
+  padding: 3px 10px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.hero-services-list a:hover,
+.hero-services-list a:focus-visible {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent-2);
+}
+
 .hero-role {
   font-size: clamp(1rem, 2.5vw, 1.35rem);
   font-weight: 500;
@@ -2070,7 +2115,7 @@ main:focus { outline: none; }
   /* Hero */
   .hero-content { grid-template-columns: 1fr; gap: var(--space-7); text-align: center; }
   .hero-visual { display: none; }
-  .hero-cta, .hero-socials { justify-content: center; }
+  .hero-cta, .hero-socials, .hero-services-list { justify-content: center; }
   .hero-stats { justify-content: center; }
   .hero-desc { margin: 0 auto var(--space-6); }
 

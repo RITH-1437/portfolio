@@ -13,8 +13,8 @@
 
 const KM = {
   /* ── Page meta ── */
-  'meta.title': 'Rin Nairith – អ្នកអភិវឌ្ឍន៍កម្មវិធីនៅភ្នំពេញ កម្ពុជា',
-  'meta.description': 'Rin Nairith (Nairith Rin) ជាអ្នកអភិវឌ្ឍន៍កម្មវិធីនៅភ្នំពេញ ប្រទេសកម្ពុជា ដែលបង្កើតកម្មវិធីគេហទំព័រដោយប្រើ Laravel, Vue.js និង PHP ហើយជាអ្នកបង្កើត ZeroPing PHP framework។',
+  'meta.title': 'RIN Nairith | អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធីនៅភ្នំពេញ កម្ពុជា',
+  'meta.description': 'RIN Nairith (Nairith Rin) ជាអ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធីនៅភ្នំពេញ ប្រទេសកម្ពុជា។ ខ្ញុំបង្កើតគេហទំព័រ Web App, API និងប្រព័ន្ធអាជីវកម្ម ដោយប្រើ Laravel, Vue.js និង PHP។',
 
   /* ── Navigation ── */
   'Home': 'ទំព័រដើម',
@@ -29,7 +29,18 @@ const KM = {
 
   /* ── Hero ── */
   'Available for opportunities': 'ត្រៀមខ្លួនសម្រាប់ឱកាសការងារ',
+  "Open to work · let's build something cool": 'ត្រៀមខ្លួនធ្វើការ · មកបង្កើតអ្វីឡូយៗជាមួយគ្នា',
   "I'm": 'ខ្ញុំគឺ',
+  "Hey, I'm": 'សួស្តី ខ្ញុំគឺ',
+  'hero.desc': 'Gen Z <strong>អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធី</strong> មកពី <strong>ភ្នំពេញ កម្ពុជា</strong> 🇰🇭។ ខ្ញុំបង្កើតគេហទំព័រ Web App, API និងប្រព័ន្ធអាជីវកម្ម ដោយប្រើ Laravel, Vue.js និង PHP ហើយដាក់ឱ្យដំណើរការលើ Cloud។',
+  'Websites': 'គេហទំព័រ',
+  'Web apps': 'Web App',
+  'APIs': 'API',
+  'Business systems': 'ប្រព័ន្ធអាជីវកម្ម',
+  'Cloud deploy': 'ដាក់លើ Cloud',
+  'See my work': 'មើលស្នាដៃខ្ញុំ',
+  'My services': 'សេវាកម្មរបស់ខ្ញុំ',
+  "Let's talk": 'ជជែកគ្នាលេង',
   'Software Developer based in Cambodia. I build scalable web applications, open-source frameworks, and cloud-deployed systems.':
     'អ្នកអភិវឌ្ឍន៍កម្មវិធីនៅកម្ពុជា។ ខ្ញុំបង្កើតកម្មវិធីគេហទំព័រដែលអាចពង្រីកបាន framework កូដចំហ និងប្រព័ន្ធដែលដំណើរការលើ Cloud។',
   'View Projects': 'មើលគម្រោង',
@@ -289,15 +300,15 @@ const KM = {
 /* Typing roles in the hero (same order as CONFIG.typingRoles) */
 const KM_TYPING_ROLES = [
   'អ្នកអភិវឌ្ឍន៍កម្មវិធី',
-  'អ្នកបង្កើត PHP Framework',
-  'វិស្វករ Backend',
-  'អ្នកអភិវឌ្ឍន៍ Frontend',
-  'អ្នកសិក្សា Cloud និង DevOps',
-  'អ្នកអភិវឌ្ឍន៍ API',
-  'អ្នកបង្កើតកូដចំហ',
-  'អ្នកដោះស្រាយបញ្ហា',
+  'បង្កើត PHP framework ផ្ទាល់ខ្លួន',
+  'Backend ដែលដើរល្អរហូត',
+  'អ្នកស្រឡាញ់ Vue.js',
+  'Deploy លើ AWS ពិតៗ',
+  'អ្នកសាងសង់ API',
+  'សម័យកាលកូដចំហ',
+  'Debug ម៉ោង ២ យប់',
   'អ្នកអភិវឌ្ឍន៍ Java Spring Boot',
-  'អ្នកចូលចិត្តការរចនាប្រព័ន្ធ',
+  'អ្នកងប់នឹងការរចនាប្រព័ន្ធ',
 ];
 
 const I18N = (() => {
