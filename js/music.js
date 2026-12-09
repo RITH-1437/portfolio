@@ -171,13 +171,16 @@
   audio.addEventListener('loadedmetadata', paintTime);
   window.addEventListener('pagehide', () => savePlace(true));
 
-  /* Start on the first interaction (unless that interaction was one of our buttons) */
+  /* Start on the first real tap, click or key press (unless it was one of our buttons).
+     Phones only allow sound after a finished tap (touchend / click), not on touchstart
+     or a touch that turns into a scroll, so keep listening until play() succeeds. */
   function startOnFirstInteraction() {
-    const events = ['pointerdown', 'keydown', 'touchstart'];
+    const events = ['click', 'touchend', 'pointerup', 'keydown'];
+    const stop = () => events.forEach(ev => window.removeEventListener(ev, go, true));
     const go = e => {
-      events.forEach(ev => window.removeEventListener(ev, go, true));
-      if (card.contains(e.target) || fab.contains(e.target) || navBtn?.contains(e.target)) return;
-      if (audio.paused && store('local', 'music') !== 'off') play().catch(() => {});
+      if (card.contains(e.target) || fab.contains(e.target) || navBtn?.contains(e.target)) { stop(); return; }
+      if (!audio.paused || store('local', 'music') === 'off') { stop(); return; }
+      play().then(stop).catch(() => { /* not a real tap yet (e.g. a scroll): try the next one */ });
     };
     events.forEach(ev => window.addEventListener(ev, go, { capture: true, passive: true }));
   }
