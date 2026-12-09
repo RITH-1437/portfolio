@@ -722,11 +722,11 @@ function initParticles() {
   particlesJS('particles-js', {
     particles: {
       number: { value: 35, density: { enable: true, value_area: 900 } },
-      color: { value: '#6366f1' },
+      color: { value: '#b7ff3c' },
       shape: { type: 'circle' },
       opacity: { value: 0.15, random: false },
       size: { value: 2.5, random: true },
-      line_linked: { enable: true, distance: 140, color: '#6366f1', opacity: 0.1, width: 1 },
+      line_linked: { enable: true, distance: 140, color: '#b7ff3c', opacity: 0.1, width: 1 },
       move: { enable: true, speed: 1.2, direction: 'none', out_mode: 'out' },
     },
     interactivity: {
@@ -941,7 +941,7 @@ function initCursor() {
       loop();
     }
 
-    const target = e.target.closest('a, button, .btn, .project-link, .project-gh-btn, .chip, .highlight-item, .service-card, .skill-group, input, textarea, [role="button"]');
+    const target = e.target.closest('a, button, .btn, .project-link, .project-gh-btn, .chip, .highlight-item, .service-card, .skill-group, .badge-card, input, textarea, [role="button"]');
     const nowHovering = !!target;
     if (nowHovering !== hovering) {
       hovering = nowHovering;

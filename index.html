@@ -218,27 +218,58 @@
           </div>
 
           <div class="hero-visual" data-animate="fade-left">
-            <div class="profile-card">
-              <div class="profile-img-wrap">
-                <img src="./images/me.jpg" alt="RIN Nairith, software developer in Phnom Penh, Cambodia" width="180" height="180" />
-                <span class="online-dot" aria-label="Online"></span>
-              </div>
-              <div class="profile-info">
-                <p class="profile-name">RIN Nairith</p>
-                <p class="profile-title">Software Developer</p>
-                <p class="profile-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Phnom Penh, Cambodia</p>
-              </div>
-              <div class="code-card" aria-hidden="true">
-                <div class="code-header">
-                  <span class="dot dot-red"></span>
-                  <span class="dot dot-yellow"></span>
-                  <span class="dot dot-green"></span>
+            <!-- Student badge hanging from a cable: drag or flick it; the eyes follow the pointer -->
+            <div class="badge-rig">
+              <svg class="badge-cable" aria-hidden="true" focusable="false"><path /></svg>
+              <div class="badge-card">
+                <span class="badge-clip" aria-hidden="true"></span>
+                <div class="badge-frame">
+                  <svg class="student" viewBox="0 0 240 290" role="img" aria-label="Illustration of a student in a graduation cap">
+                    <g class="st-body">
+                      <rect class="st-neck" x="108" y="172" width="24" height="36" rx="8" />
+                      <path class="st-hoodie" d="M28 300 C30 234 70 204 120 204 C170 204 210 234 212 300 Z" />
+                      <path class="st-hood" d="M82 208 C92 232 148 232 158 208 C146 200 94 200 82 208 Z" />
+                      <path class="st-string" d="M108 224 L104 252 M132 224 L136 252" />
+                    </g>
+                    <g class="st-laptop">
+                      <rect x="64" y="238" width="112" height="70" rx="8" />
+                      <circle class="st-logo" cx="120" cy="268" r="7" />
+                      <circle class="st-hand" cx="68" cy="248" r="11" />
+                      <circle class="st-hand" cx="172" cy="248" r="11" />
+                    </g>
+                    <g class="st-head">
+                      <circle class="st-ear" cx="71" cy="136" r="10" />
+                      <circle class="st-ear" cx="169" cy="136" r="10" />
+                      <circle class="st-skin" cx="120" cy="132" r="50" />
+                      <path class="st-hair" d="M70 134 C64 96 90 76 120 76 C152 76 176 96 170 134 C164 114 150 104 134 104 C126 112 112 116 98 112 C86 116 76 122 70 134 Z" />
+                      <g class="st-face">
+                        <path class="st-brow" d="M90 114 Q101 108 112 113" />
+                        <path class="st-brow" d="M128 113 Q139 108 150 114" />
+                        <g class="st-eyes">
+                          <ellipse class="st-eye" cx="102" cy="134" rx="9" ry="10" />
+                          <ellipse class="st-eye" cx="138" cy="134" rx="9" ry="10" />
+                          <circle class="st-pupil" cx="102" cy="135" r="4.6" />
+                          <circle class="st-pupil" cx="138" cy="135" r="4.6" />
+                        </g>
+                        <circle class="st-glass" cx="102" cy="134" r="15" />
+                        <circle class="st-glass" cx="138" cy="134" r="15" />
+                        <path class="st-glass" d="M117 133 Q120 129 123 133" />
+                        <circle class="st-cheek" cx="90" cy="157" r="7" />
+                        <circle class="st-cheek" cx="150" cy="157" r="7" />
+                        <path class="st-mouth" d="M110 160 Q120 169 130 160" />
+                        <ellipse class="st-mouth-o" cx="120" cy="163" rx="5" ry="6" />
+                      </g>
+                      <path class="st-cap-base" d="M86 84 L86 100 Q120 112 154 100 L154 84 Z" />
+                      <polygon class="st-cap-top" points="56,80 120,56 184,80 120,104" />
+                      <path class="st-tassel-cord" d="M120 80 L172 85" />
+                      <circle class="st-cap-btn" cx="120" cy="80" r="3.5" />
+                      <g class="st-tassel">
+                        <path class="st-tassel-cord" d="M172 85 L172 114" />
+                        <path class="st-tassel-end" d="M167 112 h10 l3 17 h-16 Z" />
+                      </g>
+                    </g>
+                  </svg>
                 </div>
-                <pre class="code-body"><span class="kw">const</span> developer = {
-  name: <span class="str">"RIN Nairith"</span>,
-  role: <span class="str">"Software Dev"</span>,
-  open: <span class="bool">true</span>,
-};</pre>
               </div>
             </div>
           </div>
@@ -502,7 +533,7 @@
             <ul class="gh-langs-legend"></ul>
           </div>
           <figure class="gh-chart">
-            <img src="https://ghchart.rshah.org/6366f1/RITH-1437" alt="GitHub contribution graph for the past year" loading="lazy" width="663" height="104" onerror="this.closest('.gh-chart').remove()" />
+            <img src="https://ghchart.rshah.org/84cc16/RITH-1437" alt="GitHub contribution graph for the past year" loading="lazy" width="663" height="104" onerror="this.closest('.gh-chart').remove()" />
           </figure>
         </div>
         <div class="projects-grid">
@@ -977,5 +1008,6 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="i18n.js"></script>
     <script src="script.js"></script>
+    <script src="hero-badge.js"></script>
   </body>
 </html>
