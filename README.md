@@ -2,8 +2,8 @@
 
 Personal portfolio website for **RIN Nairith**, a Software Developer based in Phnom Penh, Cambodia.
 
-- **Live (Vercel):** https://rin-nairith.vercel.app
-- **Live (GitHub Pages):** https://rith-1437.github.io/protfolio_professional_done/
+- **Live (main site):** https://rin-nairith.vercel.app
+- **Old mirror (GitHub Pages):** https://rith-1437.github.io/protfolio_professional_done/ (not the main address for Google)
 
 ## Features
 

@@ -98,7 +98,7 @@ Interactive CPU scheduling simulator implementing FCFS, SJF, Round Robin, and Pr
 
 ## 🌐 Live Demo
 
-View the live portfolio: [Portfolio Website](https://rith-1437.github.io/protfolio_professional_done/)
+View the live portfolio: [Portfolio Website](https://rin-nairith.vercel.app/)
 
 ## 📧 Contact
 
