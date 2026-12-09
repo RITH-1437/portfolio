@@ -240,7 +240,7 @@ fs.copyFileSync(path.join(root, 'index.html'), path.join(outputDir, 'index.html'
 console.log('✓ Copied index.html');
 
 // Minify root CSS & JS into dist/
-for (const file of ['styles.css', 'i18n.js', 'script.js', 'hero-badge.js']) {
+for (const file of ['styles.css', 'i18n.js', 'script.js', 'hero-badge.js', 'blog-wheel.js']) {
     if (fs.existsSync(path.join(root, file))) {
         writeMinified(file, `dist/${file}`);
     } else {

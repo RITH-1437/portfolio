@@ -24,6 +24,7 @@ const KM = {
   'Certificates': 'វិញ្ញាបនបត្រ',
   'Projects': 'គម្រោង',
   'Services': 'សេវាកម្ម',
+  'Blog': 'ប្លុក',
   'Contact': 'ទំនាក់ទំនង',
 
   /* ── Hero ── */
@@ -235,6 +236,14 @@ const KM = {
 
   /* ── Contact ── */
   'title.contact': 'តោះ ធ្វើការជាមួយគ្នា',
+
+  /* ── Blog ── */
+  'title.blog': 'ជីវិតក្រៅពីកូដ។',
+  'Trips, hikes, and everyday moments. Scroll or drag to spin the wheel, and tap a photo to open it.': 'ការធ្វើដំណើរ ការឡើងភ្នំ និងពេលវេលាប្រចាំថ្ងៃ។ រំកិល ឬអូសដើម្បីបង្វិលកង់ ហើយចុចលើរូបថតដើម្បីបើកមើល។',
+  'Photo viewer': 'កម្មវិធីមើលរូបថត',
+  'Previous photo': 'រូបថតមុន',
+  'Next photo': 'រូបថតបន្ទាប់',
+  'Close': 'បិទ',
   "I'm open to full-time roles, freelance projects, and collaboration. Whether you have a specific idea or just want to connect — reach out.":
     'ខ្ញុំត្រៀមខ្លួនសម្រាប់ការងារពេញម៉ោង គម្រោង freelance និងកិច្ចសហការ។ មិនថាអ្នកមានគំនិតច្បាស់លាស់ ឬគ្រាន់តែចង់ស្គាល់គ្នា — សូមទាក់ទងមក។',
   'Email': 'អ៊ីមែល',

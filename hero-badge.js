@@ -1,8 +1,7 @@
 /* =============================================================
    HERO BADGE
-   A student card that hangs from a cable. Drag it, flick it, or brush
-   past it and it swings back; the student's eyes and head follow the
-   pointer, and the cap's tassel swings with the card.
+   A photo card that hangs from a cable. Drag it, flick it, or brush
+   past it and it swings back; the photo drifts toward the pointer.
    ============================================================= */
 (function () {
   'use strict';
@@ -13,10 +12,7 @@
   const card   = rig.querySelector('.badge-card');
   const cable  = rig.querySelector('.badge-cable');
   const path   = cable.querySelector('path');
-  const head   = rig.querySelector('.st-head');
-  const face   = rig.querySelector('.st-face');
-  const pupils = rig.querySelectorAll('.st-pupil');
-  const tassel = rig.querySelector('.st-tassel');
+  const photo  = rig.querySelector('.badge-photo');
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -31,11 +27,10 @@
   let ax = 0, ay = 0;                  // anchor, in rig coordinates
   let x = 0, y = 0, vx = 0, vy = 0;    // card top-centre and its velocity
   let ang = 0, angV = 0;               // card rotation (radians)
-  let tAng = 0, tAngV = 0;             // tassel rotation relative to the card (radians)
 
   let dragging = false, grabDX = 0, grabDY = 0, dragX = 0, dragY = 0;
   let pointerX = null, pointerY = null, lastPX = 0, lastPY = 0, lastPT = 0;
-  let lookX = 0, lookY = 0;            // smoothed gaze, -1…1
+  let lookX = 0, lookY = 0;            // smoothed pointer direction, -1…1
 
   let rafId = 0, lastT = 0, onScreen = false;
 
@@ -96,11 +91,6 @@
     target += vx * 0.00035;
     angV += ((target - ang) * 140 - angV * 14) * dt;
     ang += angV * dt;
-
-    // The tassel keeps hanging straight down while the card turns under it.
-    const tTarget = Math.max(-1, Math.min(1, -ang + vx * 0.0008));
-    tAngV += ((tTarget - tAng) * 120 - tAngV * 6) * dt;
-    tAng += tAngV * dt;
   }
 
   /* ---------- drawing ---------- */
@@ -118,42 +108,36 @@
     const cy = (ay + ey) / 2 + sag;
     path.setAttribute('d',
       `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
-
-    tassel.setAttribute('transform', `rotate(${(tAng * 180 / Math.PI).toFixed(2)} 172 85)`);
   }
 
-  function drawGaze(headRect) {
+  // The photo is scaled up a little inside the frame, so it can drift toward
+  // the pointer without showing its edges.
+  function drawPhoto(cardRect) {
     let gx = 0, gy = 0;
-    if (pointerX !== null && headRect.width) {
-      const hx = headRect.left + headRect.width / 2;
-      const hy = headRect.top + headRect.height * 0.55;
-      const dx = pointerX - hx, dy = pointerY - hy;
+    if (pointerX !== null && cardRect.width) {
+      const dx = pointerX - (cardRect.left + cardRect.width / 2);
+      const dy = pointerY - (cardRect.top + cardRect.height / 2);
       const dist = Math.hypot(dx, dy) || 1;
-      const reach = Math.min(1, dist / 220);
+      const reach = Math.min(1, dist / 400);
       gx = dx / dist * reach;
       gy = dy / dist * reach;
     }
-    const ease = reduceMotion ? 1 : 0.2;
-    lookX += (gx - lookX) * ease;
-    lookY += (gy - lookY) * ease;
-
-    pupils.forEach(p => p.setAttribute('transform', `translate(${(lookX * 4).toFixed(2)} ${(lookY * 4).toFixed(2)})`));
-    face.setAttribute('transform', `translate(${(lookX * 3).toFixed(2)} ${(lookY * 2.5).toFixed(2)})`);
-    head.setAttribute('transform', `rotate(${(lookX * 5).toFixed(2)} 120 176)`);
+    lookX += (gx - lookX) * 0.12;
+    lookY += (gy - lookY) * 0.12;
+    photo.style.transform =
+      `translate(${(lookX * 9).toFixed(2)}px, ${(lookY * 9).toFixed(2)}px) scale(1.08)`;
   }
 
   /* ---------- loop ---------- */
   function frame(t) {
-    const headRect = head.getBoundingClientRect();   // read layout before writing
+    const cardRect = card.getBoundingClientRect();   // read layout before writing
     const dt = Math.min(1 / 30, (t - (lastT || t)) / 1000) || STEP;
     lastT = t;
 
-    if (!reduceMotion) {
-      const n = Math.max(1, Math.ceil(dt / STEP));
-      for (let i = 0; i < n; i++) step(dt / n, t);
-      drawCard();
-    }
-    drawGaze(headRect);
+    const n = Math.max(1, Math.ceil(dt / STEP));
+    for (let i = 0; i < n; i++) step(dt / n, t);
+    drawCard();
+    drawPhoto(cardRect);
 
     rafId = onScreen && !reduceMotion ? requestAnimationFrame(frame) : 0;
   }
@@ -174,7 +158,6 @@
     pointerX = lastPX = e.clientX;
     pointerY = lastPY = e.clientY;
     lastPT = now;
-    if (reduceMotion) start();   // no loop runs here, so draw one frame for the gaze
   }, { passive: true });
 
   if (!reduceMotion) {

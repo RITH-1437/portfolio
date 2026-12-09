@@ -136,6 +136,7 @@
           <li><a href="#certificates" class="nav-link">Certificates</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#blog" class="nav-link">Blog</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-actions">
@@ -218,57 +219,13 @@
           </div>
 
           <div class="hero-visual" data-animate="fade-left">
-            <!-- Student badge hanging from a cable: drag or flick it; the eyes follow the pointer -->
+            <!-- Photo badge hanging from a cable: drag or flick it; the photo shifts with the pointer -->
             <div class="badge-rig">
               <svg class="badge-cable" aria-hidden="true" focusable="false"><path /></svg>
               <div class="badge-card">
                 <span class="badge-clip" aria-hidden="true"></span>
                 <div class="badge-frame">
-                  <svg class="student" viewBox="0 0 240 290" role="img" aria-label="Illustration of a student in a graduation cap">
-                    <g class="st-body">
-                      <rect class="st-neck" x="108" y="172" width="24" height="36" rx="8" />
-                      <path class="st-hoodie" d="M28 300 C30 234 70 204 120 204 C170 204 210 234 212 300 Z" />
-                      <path class="st-hood" d="M82 208 C92 232 148 232 158 208 C146 200 94 200 82 208 Z" />
-                      <path class="st-string" d="M108 224 L104 252 M132 224 L136 252" />
-                    </g>
-                    <g class="st-laptop">
-                      <rect x="64" y="238" width="112" height="70" rx="8" />
-                      <circle class="st-logo" cx="120" cy="268" r="7" />
-                      <circle class="st-hand" cx="68" cy="248" r="11" />
-                      <circle class="st-hand" cx="172" cy="248" r="11" />
-                    </g>
-                    <g class="st-head">
-                      <circle class="st-ear" cx="71" cy="136" r="10" />
-                      <circle class="st-ear" cx="169" cy="136" r="10" />
-                      <circle class="st-skin" cx="120" cy="132" r="50" />
-                      <path class="st-hair" d="M70 134 C64 96 90 76 120 76 C152 76 176 96 170 134 C164 114 150 104 134 104 C126 112 112 116 98 112 C86 116 76 122 70 134 Z" />
-                      <g class="st-face">
-                        <path class="st-brow" d="M90 114 Q101 108 112 113" />
-                        <path class="st-brow" d="M128 113 Q139 108 150 114" />
-                        <g class="st-eyes">
-                          <ellipse class="st-eye" cx="102" cy="134" rx="9" ry="10" />
-                          <ellipse class="st-eye" cx="138" cy="134" rx="9" ry="10" />
-                          <circle class="st-pupil" cx="102" cy="135" r="4.6" />
-                          <circle class="st-pupil" cx="138" cy="135" r="4.6" />
-                        </g>
-                        <circle class="st-glass" cx="102" cy="134" r="15" />
-                        <circle class="st-glass" cx="138" cy="134" r="15" />
-                        <path class="st-glass" d="M117 133 Q120 129 123 133" />
-                        <circle class="st-cheek" cx="90" cy="157" r="7" />
-                        <circle class="st-cheek" cx="150" cy="157" r="7" />
-                        <path class="st-mouth" d="M110 160 Q120 169 130 160" />
-                        <ellipse class="st-mouth-o" cx="120" cy="163" rx="5" ry="6" />
-                      </g>
-                      <path class="st-cap-base" d="M86 84 L86 100 Q120 112 154 100 L154 84 Z" />
-                      <polygon class="st-cap-top" points="56,80 120,56 184,80 120,104" />
-                      <path class="st-tassel-cord" d="M120 80 L172 85" />
-                      <circle class="st-cap-btn" cx="120" cy="80" r="3.5" />
-                      <g class="st-tassel">
-                        <path class="st-tassel-cord" d="M172 85 L172 114" />
-                        <path class="st-tassel-end" d="M167 112 h10 l3 17 h-16 Z" />
-                      </g>
-                    </g>
-                  </svg>
+                  <img class="badge-photo" src="./images/me/me-07.jpg" alt="RIN Nairith sitting on a bench in the mountains" width="960" height="1280" draggable="false" decoding="async" />
                 </div>
               </div>
             </div>
@@ -863,6 +820,146 @@
     </section>
 
 
+    <!-- Blog: photo wheel that turns as you scroll (blog-wheel.js) -->
+    <section id="blog" class="blog section">
+      <div class="blog-track">
+        <div class="blog-stage">
+          <div class="container blog-head">
+            <div class="section-label" data-animate="fade-up">Blog</div>
+            <h2 class="section-title" data-animate="fade-up" data-i18n="title.blog">Life Beyond the Code.</h2>
+            <p class="blog-intro" data-animate="fade-up">Trips, hikes, and everyday moments. Scroll or drag to spin the wheel, and tap a photo to open it.</p>
+          </div>
+          <ul class="blog-wheel" style="--count:24">
+          <li class="blog-photo" style="--i:0">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-01.jpg">
+              <img src="images/blog/me-01.webp" alt="Selfie in a wide-brim hat in the rice fields" width="600" height="450" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:1">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-02.jpg">
+              <img src="images/blog/me-02.webp" alt="Selfie in a wide-brim hat, sitting in the dry grass" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:2">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-03.jpg">
+              <img src="images/blog/me-03.webp" alt="Selfie in a wide-brim hat under a bright blue sky" width="600" height="450" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:3">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-04.jpg">
+              <img src="images/blog/me-04.webp" alt="Smiling in a wide-brim hat and glasses in the fields" width="600" height="450" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:4">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-05.jpg">
+              <img src="images/blog/me-05.webp" alt="Mirror selfie in a suit in an elevator" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:5">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-06.jpg">
+              <img src="images/blog/me-06.webp" alt="Mirror selfie in a hoodie" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:6">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-07.jpg">
+              <img src="images/blog/me-07.webp" alt="Sitting on a bench in front of a misty stone building" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:7">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-08.jpg">
+              <img src="images/blog/me-08.webp" alt="Standing on a seawall by the beach with palm trees" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:8">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-09.jpg">
+              <img src="images/blog/me-09.webp" alt="Relaxing on a bench in the mountain fog" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:9">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-10.jpg">
+              <img src="images/blog/me-10.webp" alt="Arms wide open by a jungle river" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:10">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-11.jpg">
+              <img src="images/blog/me-11.webp" alt="Standing in front of a waterfall" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:11">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-12.jpg">
+              <img src="images/blog/me-12.webp" alt="Posing on the rocks by a waterfall" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:12">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-13.jpg">
+              <img src="images/blog/me-13.webp" alt="Walking along the beach under palm trees" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:13">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-14.jpg">
+              <img src="images/blog/me-14.webp" alt="Selfie among the trees" width="600" height="450" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:14">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-15.jpg">
+              <img src="images/blog/me-15.webp" alt="Selfie in a bright room" width="600" height="450" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:15">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-16.jpg">
+              <img src="images/blog/me-16.webp" alt="At the desk with a laptop" width="360" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:16">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-17.jpg">
+              <img src="images/blog/me-17.webp" alt="Taking in the view from a mountain lookout" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:17">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-18.jpg">
+              <img src="images/blog/me-18.webp" alt="Standing in a pine forest" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:18">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-19.jpg">
+              <img src="images/blog/me-19.webp" alt="On a dirt road through a pine forest" width="600" height="450" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:19">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-20.jpg">
+              <img src="images/blog/me-20.webp" alt="Close-up selfie at a market" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:20">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-21.jpg">
+              <img src="images/blog/me-21.webp" alt="Selfie under a cloudy blue sky" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:21">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-22.jpg">
+              <img src="images/blog/me-22.webp" alt="Selfie in glasses outdoors" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:22">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me-24.jpg">
+              <img src="images/blog/me-24.webp" alt="Standing on a pier by the water" width="450" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          <li class="blog-photo" style="--i:23">
+            <button type="button" class="blog-photo-btn" data-full="images/me/me.jpg">
+              <img src="images/blog/me.webp" alt="Portrait in a navy suit" width="600" height="600" loading="lazy" decoding="async" draggable="false" />
+            </button>
+          </li>
+          </ul>
+          <div class="blog-counter" aria-hidden="true">
+            <svg class="blog-ring" viewBox="0 0 44 44"><circle class="blog-ring-track" cx="22" cy="22" r="19" /><circle class="blog-ring-fill" cx="22" cy="22" r="19" /></svg>
+            <span><span class="blog-counter-now">01</span> / 24</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- Contact -->
     <section id="contact" class="contact section">
       <div class="container">
@@ -950,6 +1047,14 @@
     </footer>
 
     <!-- Command palette (Ctrl/Cmd + K) -->
+    <!-- Blog photo viewer -->
+    <dialog class="blog-lightbox" aria-label="Photo viewer">
+      <img src="" alt="" />
+      <button type="button" class="blog-lb-btn blog-lb-close" aria-label="Close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      <button type="button" class="blog-lb-btn blog-lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="blog-lb-btn blog-lb-next" aria-label="Next photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    </dialog>
+
     <div class="cmdk" id="cmdk" hidden>
       <div class="cmdk-backdrop" data-cmdk-close></div>
       <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -1009,5 +1114,6 @@
     <script src="i18n.js"></script>
     <script src="script.js"></script>
     <script src="hero-badge.js"></script>
+    <script src="blog-wheel.js"></script>
   </body>
 </html>
