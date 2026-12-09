@@ -2783,6 +2783,15 @@ html[lang="km"] .hero-role { font-family: 'Noto Sans Khmer', var(--font-mono); }
 }
 .blog--wheel .blog-intro { margin-bottom: 0; }
 
+/* Phones and small tablets: a tighter circle so the same curved arc of
+   photos shows as on desktop (neighbours tuck slightly behind the top one) */
+@media (max-width: 768px) {
+  .blog--wheel .blog-wheel {
+    --card-w: min(clamp(96px, 30vw, 170px), var(--card-fit, 170px));
+    --R: calc(var(--card-w) * 3.2);
+  }
+}
+
 .blog--wheel .blog-wheel {
   --step: calc(360deg / var(--count));
   /* Photo size follows both width and height, and never more than the room

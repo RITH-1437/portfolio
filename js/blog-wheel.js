@@ -7,7 +7,9 @@
    and when left alone it advances by itself. It always settles with a
    photo at the top, and photos lean with the spin.
    Clicking the top photo opens it full size.
-   With reduced motion (or without this script) the photos are a grid.
+   The circle runs on every screen. With reduced motion it only turns
+   when the visitor scrolls, drags or clicks: no autoplay, no lean.
+   Without this script the photos are a grid.
    ============================================================= */
 (function () {
   'use strict';
@@ -55,7 +57,8 @@
 
   initViewer();
 
-  if (!count || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!count) return;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   wheelOn = true;
   section.classList.add('blog--wheel');
@@ -81,7 +84,7 @@
     wheel.style.setProperty('--rot', `${rot.toFixed(3)}deg`);
 
     // Photos lean into the spin, more when it is fast.
-    const lean = clamp((target - rot) * 0.5, -12, 12);
+    const lean = calm ? 0 : clamp((target - rot) * 0.5, -12, 12);
     wheel.style.setProperty('--lean', `${lean.toFixed(2)}deg`);
 
     let best = 0, bestA = Infinity;
@@ -91,6 +94,7 @@
       li.style.setProperty('--s', (1.08 - d * 0.28).toFixed(3));
       li.style.setProperty('--o', (1 - d * 0.6).toFixed(3));
       li.style.visibility = abs > 80 ? 'hidden' : '';             // off-screen part of the wheel
+      li.style.zIndex = String(100 - Math.round(abs));             // nearest the top sits in front
       if (abs < bestA) { bestA = abs; best = i; }
     });
 
@@ -226,7 +230,7 @@
 
   setInterval(() => {
     const t = now();
-    const paused = !onScreen || hovering || dragging || document.hidden ||
+    const paused = calm || !onScreen || hovering || dragging || document.hidden ||
                    dialog?.open || wheel.querySelector(':focus-visible');
     if (paused || t - lastInput < AUTOPLAY_AFTER_IDLE || t - lastAuto < AUTOPLAY_EVERY) return;
     lastAuto = t;
