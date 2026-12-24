@@ -51,7 +51,7 @@ A modern, professional portfolio website showcasing my skills, services, and pro
 
 I offer professional software development services — from idea to production.
 
-**🚀 Live Site:** [rin-nairith-services.vercel.app](https://rin-nairith-services.vercel.app/)  
+**🚀 Live Site:** [2brothers-services.vercel.app](https://2brothers-services.vercel.app/)  
 **📦 Source:** [github.com/RITH-1437/rin-nairith-services](https://github.com/RITH-1437/rin-nairith-services)
 
 The services platform lets visitors explore my:
@@ -64,11 +64,11 @@ The services platform lets visitors explore my:
 
 ## 💼 Featured Projects
 
-### RIN Nairith — Professional Services Platform
-**Status**: Live · Personal Product  
+### 2Brothers Services — Company Website
+**Status**: Live · Company site  
 My dedicated services website where visitors can explore my services, development process, transparent pricing, about, FAQ, and contact.  
 **Explore**: Services · Process · Pricing · About · FAQ · Contact  
-[Visit Live Site](https://rin-nairith-services.vercel.app/) · [View on GitHub](https://github.com/RITH-1437/rin-nairith-services)
+[Visit Live Site](https://2brothers-services.vercel.app/) · [View on GitHub](https://github.com/RITH-1437/rin-nairith-services)
 
 ### File Extension Validator
 **Duration**: 11/2025 – 12/2025  

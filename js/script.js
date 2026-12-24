@@ -155,7 +155,8 @@ function updateScrollProgress() {
 function initTheme() {
   const btn  = $('#theme-toggle');
   const body = document.body;
-  const saved = localStorage.getItem('theme') || 'dark';
+  let saved = 'dark';
+  try { saved = localStorage.getItem('theme') || 'dark'; } catch { /* storage blocked */ }
 
   const apply = theme => {
     body.dataset.theme = theme === 'light' ? 'light' : '';
@@ -169,8 +170,18 @@ function initTheme() {
 
   btn?.addEventListener('click', () => {
     const next = body.dataset.theme === 'light' ? 'dark' : 'light';
-    apply(next);
-    localStorage.setItem('theme', next);
+    try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }
+    if (!document.startViewTransition || prefersReducedMotion) { apply(next); return; }
+
+    /* The new theme spreads out in a circle from the button */
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => apply(next)).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => { /* skipped (e.g. double click): the theme is applied anyway */ });
   });
 }
 
@@ -248,7 +259,6 @@ function initScrollAnimations() {
   /* Add stagger delays to card groups */
   const staggerGroups = [
     '.skills-grid .skill-group',
-    '.projects-grid .project-card',
     '.about-highlights .highlight-item',
     '.timeline-item',
     '.certificate-card',
@@ -266,71 +276,79 @@ function initScrollAnimations() {
 
 /* =============================================================
    GITHUB INTEGRATION
+   -------------------------------------------------------------
+   projects.js   window.PROJECT_CATALOG — hand-written card details
+   repos-data.js window.REPO_SNAPSHOT   — repo list from `npm run sync`
+   Cards render from the snapshot at once; the GitHub API then adds
+   anything pushed since.
    ============================================================= */
-/* Repos never shown as GitHub cards (lower-case names):
-   - already hand-written as cards in index.html (avoid duplicates)
-   - not portfolio pieces (this site, profile README, lab/sample repos) */
-const HIDDEN_REPOS = new Set([
-  // hand-written cards
-  'rin-nairith-services', 'devscore-ai', 'gokh', 'zeroping', 'prompthub',
-  'todo_app', 'coffee_aroma_spring', 'cpu-scheduling', 'file_extension',
-  // not portfolio pieces
-  'protfolio_professional_done', 'rith-1437', 'cc-gic-e20221557',
-  'cicd-node-app', 'bot-services', 'trading-discipline',
-]);
+const CATALOG  = window.PROJECT_CATALOG || { types: [], featured: [], hidden: [], repos: {} };
+const SNAPSHOT = window.REPO_SNAPSHOT || { syncedAt: '', memberSince: '', dead: [], repos: [] };
 
-/* Repo list is cached for an hour: GitHub allows only 60 unauthenticated
-   requests per hour per visitor, and reloads / language switches add up. */
-const GH_CACHE_KEY = 'gh-repos-v1';
+const repoKey      = repo => repo.name.toLowerCase();
+const repoDetails  = repo => CATALOG.repos[repoKey(repo)] || {};
+const repoTitle    = repo => repoDetails(repo).title || repo.name.replace(/[-_]+/g, ' ');
+const isShownRepo  = repo => !CATALOG.hidden.includes(repoKey(repo));
+const byLatestPush = (a, b) => new Date(b.pushed_at) - new Date(a.pushed_at);
+
+/* Live URL of a repo, or '' if it has none or the last sync found it down */
+function repoLiveUrl(repo) {
+  const url = (repoDetails(repo).live ?? repo.homepage ?? '').trim();
+  return url && !SNAPSHOT.dead.includes(url) ? safeHttpUrl(url) : '';
+}
+
+/* The API list is cached for an hour: GitHub allows only 60 unauthenticated
+   requests per hour per visitor, and reloads add up. */
+const GH_CACHE_KEY = 'gh-repos-v2';
 const GH_CACHE_MS = 60 * 60 * 1000;
 
-async function fetchGitHubRepos() {
+/* Newest list we already have: this visitor's cache or the synced snapshot */
+function storedRepos() {
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY)); } catch { /* storage blocked */ }
-  if (cached?.repos && Date.now() - cached.at < GH_CACHE_MS) return cached.repos;
+  const snapshotAt = Date.parse(SNAPSHOT.syncedAt) || 0;
+  return Array.isArray(cached?.repos) && cached.at > snapshotAt
+    ? cached
+    : { at: snapshotAt, repos: SNAPSHOT.repos };
+}
 
+async function fetchGitHubRepos() {
   try {
-    const url = `${CONFIG.github.apiUrl}?per_page=${CONFIG.github.perPage}&sort=updated`;
-    const response = await fetch(url);
+    const response = await fetch(`${CONFIG.github.apiUrl}?per_page=${CONFIG.github.perPage}&sort=pushed`);
     if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
-    const repos = await response.json();
-    // All public, non-fork repos (stats use these; cards filter further)
-    const list = repos.filter(repo => !repo.private && !repo.fork);
+    const list = (await response.json())
+      .filter(repo => !repo.private && !repo.fork)
+      .map(({ name, html_url, description, homepage, language, stargazers_count, topics, pushed_at }) =>
+        ({ name, html_url, description, homepage, language, stargazers_count, topics, pushed_at }));
     try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ at: Date.now(), repos: list })); } catch { /* full or blocked */ }
     return list;
   } catch (error) {
-    if (cached?.repos) return cached.repos;   // stale copy beats an error message
-    console.error('Failed to fetch GitHub repositories:', error);
-    return [];
+    console.warn('GitHub refresh skipped:', error.message);
+    return null;
   }
 }
 
 /* GitHub stats strip: repo/star/language counts + language bar */
 const LANG_COLORS = {
-  JavaScript: '#f1e05a', TypeScript: '#3178c6', PHP: '#4F5D95', Vue: '#41b883',
-  Java: '#b07219', Python: '#3572A5', CSS: '#663399', HTML: '#e34c26',
-  'C#': '#178600', Dart: '#00B4AB', Shell: '#89e051', Blade: '#f7523f',
+  JavaScript: '#f1e05a', TypeScript: '#3178c6', PHP: '#7a86c8', Vue: '#41b883',
+  Java: '#d08b3a', Python: '#4b8bbe', CSS: '#8a5cc2', HTML: '#e34c26',
+  'C#': '#3aa53a', Dart: '#00B4AB', Shell: '#89e051', Blade: '#f7523f', MQL5: '#4a76b8',
 };
 
-async function renderGitHubStats(repos) {
+function renderGitHubStats(repos) {
   const box = $('#gh-stats');
   if (!box || !repos.length) return;
 
   const counts = {};
   repos.forEach(r => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
   const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  const stars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-
-  let years = 0;
-  try {
-    const res = await fetch(`https://api.github.com/users/${CONFIG.github.username}`);
-    if (res.ok) {
-      const user = await res.json();
-      years = Math.max(1, Math.floor((Date.now() - new Date(user.created_at)) / (365.25 * 864e5)));
-    }
-  } catch { /* the tile just shows 0+ */ }
-
-  const values = { repos: repos.length, stars, languages: langs.length, years };
+  const since = Date.parse(SNAPSHOT.memberSince);
+  const values = {
+    repos: repos.length,
+    stars: repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0),
+    languages: langs.length,
+    years: since ? Math.max(1, Math.floor((Date.now() - since) / (365.25 * 864e5))) : 1,
+  };
 
   /* Language bar: top 6, the rest grouped as "Other" */
   const total = langs.reduce((s, [, n]) => s + n, 0);
@@ -348,223 +366,218 @@ async function renderGitHubStats(repos) {
     seg.style.cssText = `--w:${pct.toFixed(2)}%;--c:${color};--d:${i * 80}ms`;
     bar.appendChild(seg);
     const li = document.createElement('li');
-    li.innerHTML = `<i style="background:${color}"></i>${name} <em>${Math.round(pct)}%</em>`;
+    li.innerHTML = `<i style="background:${color}"></i><span>${escapeHtml(name)}</span> <em>${Math.round(pct)}%</em>`;
     legend.appendChild(li);
   });
 
+  renderLatestPush(repos);
   box.hidden = false;
 
-  /* Count up + grow the bar once the strip scrolls into view */
-  const start = () => {
+  const paint = progress => $$('[data-gh]', box).forEach(el => {
+    const suffix = el.dataset.gh === 'years' ? '+' : '';
+    el.textContent = Math.round((values[el.dataset.gh] || 0) * progress) + suffix;
+  });
+
+  /* Already counted up (this is a refresh), or no motion wanted: just show the numbers */
+  if (box.classList.contains('is-in') || prefersReducedMotion) {
     box.classList.add('is-in');
-    $$('[data-gh]', box).forEach(el => {
-      const target = values[el.dataset.gh] || 0;
-      const suffix = el.dataset.gh === 'years' ? '+' : '';
-      if (prefersReducedMotion) { el.textContent = target + suffix; return; }
-      const t0 = performance.now();
-      const tick = now => {
-        const t = Math.min(1, (now - t0) / 1100);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + suffix;
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  };
-  const obs = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { obs.disconnect(); start(); }
+    paint(1);
+    return;
+  }
+
+  /* Count up + grow the bar once the strip scrolls into view */
+  renderGitHubStats.observer?.disconnect();
+  const obs = renderGitHubStats.observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    obs.disconnect();
+    box.classList.add('is-in');
+    const t0 = performance.now();
+    const tick = now => {
+      const t = Math.min(1, Math.max(0, now - t0) / 1100);
+      paint(1 - Math.pow(1 - t, 3));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }, { threshold: 0.3 });
   obs.observe(box);
 }
 
-/* Local screenshots for repos that have one; matched by lower-case repo name */
-const PROJECT_IMAGES = {
-  'rin-nairith-services': './images/service.png',
-  'devscore-ai': './images/gitradar.png',
-  'gokh': './images/gokh.png',
-  'zeroping': './images/zeroping.png',
-  'prompthub': './images/prompthub.png',
-  'todo_app': './images/todo.png',
-  'high-school-math': './images/high-school-math.jpg',
-  'ecommerce-project-vue': './images/ecommerce-vue.jpg',
-  'microsoft-office-learning': './images/office-academy.jpg',
-  'typing_master': './images/typing-master.jpg',
-};
-
-/* Live-site URLs that override the repo's GitHub "Website" field */
-const PROJECT_HOMEPAGES = {
-  'high-school-math': 'https://math-high-school.vercel.app/',
-  'chess-with-ai': '', // deployment is gone (404) — hide the live link
-};
-
-/* Hand-written card content that replaces the short GitHub repo description/topics */
-const PROJECT_DETAILS = {
-  'high-school-math': {
-    title: 'High School Math – Digital Textbook',
-    description: 'Free English & Khmer math textbook for Cambodian Grades 7–12, with 264 formulas, step-by-step worked examples, a 2D/3D Shape Lab, and Diploma & BacII exam practice.',
-    tech: ['React', 'TypeScript', 'Vite', 'KaTeX', 'Vitest', 'Playwright', 'Khmer / English'],
-    caseStudy: 'projects/high-school-math.html',
-  },
-};
-
-/* GitHub repos pinned to the start of page 1 with a Featured badge (in this order) */
-const FEATURED_REPOS = ['high-school-math'];
-
-/* Fallback shown if the GitHub preview image fails to load */
-const PROJECT_FALLBACK_IMG = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=340&fit=crop';
-
-/* Each repo gets its own image: a local screenshot if we have one,
-   otherwise GitHub's generated social preview (name, description,
-   language, stars) — or the repo's custom social preview if set. */
-function projectImageFor(repo) {
-  const local = PROJECT_IMAGES[repo.name.toLowerCase()];
-  if (local) return local;
-  const version = encodeURIComponent(repo.pushed_at || repo.updated_at || '1');
-  return `https://opengraph.githubassets.com/${version}/${repo.full_name}`;
+/* "Latest push: Bloom Brigade, yesterday" */
+function renderLatestPush(repos) {
+  const line = $('#gh-latest');
+  const repo = repos.filter(isShownRepo).sort(byLatestPush)[0];
+  if (!line || !repo) return;
+  const days = Math.min(0, Math.round((Date.parse(repo.pushed_at) - Date.now()) / 864e5));
+  const link = $('a', line);
+  const time = $('time', line);
+  const paintTime = () => {
+    const rtf = new Intl.RelativeTimeFormat(window.I18N?.lang || 'en', { numeric: 'auto' });
+    time.textContent = days > -45 ? rtf.format(days, 'day') : rtf.format(Math.round(days / 30), 'month');
+  };
+  link.textContent = repoTitle(repo).split(' – ')[0];
+  link.href = safeHttpUrl(repo.html_url);
+  time.dateTime = repo.pushed_at;
+  paintTime();
+  line.hidden = false;
+  if (!line.dataset.bound) document.addEventListener('langchange', () => renderLatestPush(storedRepos().repos));
+  line.dataset.bound = '1';
 }
 
+/* Strip under the hero: the most recently pushed projects, scrolling past */
+function renderShipStrip(repos) {
+  const strip = $('#ship-strip');
+  if (!strip) return;
+  const items = repos.filter(isShownRepo).sort(byLatestPush).slice(0, 14).map(repo => {
+    const url = repoLiveUrl(repo) || safeHttpUrl(repo.html_url);
+    return `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repoTitle(repo).split(' – ')[0])}</a></li>`;
+  }).join('');
+  /* The second copy only fills the gap while the first scrolls out */
+  strip.innerHTML = `
+    <div class="ship-track">
+      <ul data-no-i18n>${items}</ul>
+      <ul data-no-i18n aria-hidden="true" inert>${items}</ul>
+    </div>`;
+  strip.hidden = !items;
+}
+
+/* Cover drawn in CSS for repos without a screenshot */
+function projectCover(repo) {
+  const { icon = 'fa-code-branch' } = repoDetails(repo);
+  const color = LANG_COLORS[repo.language] || 'var(--clr-accent)';
+  return `
+    <div class="project-cover" style="--c:${color}" aria-hidden="true">
+      <i class="fas ${escapeHtml(icon)}"></i>
+      <span class="project-cover-path" data-no-i18n>${CONFIG.github.username}/<b>${escapeHtml(repo.name)}</b></span>
+      ${repo.language ? `<span class="project-cover-lang" data-no-i18n>${escapeHtml(repo.language)}</span>` : ''}
+    </div>`;
+}
+
+const LIVE_BADGE = '<span class="project-live"><i aria-hidden="true"></i><span>Live</span></span>';
+
 function createProjectCard(repo) {
-  const article = document.createElement('article');
-  article.className = 'project-card github-project';
-  article.setAttribute('data-animate', 'fade-up');
+  const details  = repoDetails(repo);
+  const title    = repoTitle(repo);
+  const live     = repoLiveUrl(repo);
+  const repoUrl  = safeHttpUrl(repo.html_url) || '#';
+  const stars    = Number(repo.stargazers_count) || 0;
+  const tech     = details.tech || (repo.topics?.length ? repo.topics.slice(0, 5) : [repo.language || 'Code']);
+  const pushed   = new Date(repo.pushed_at).toLocaleDateString('en-US', { year: 'numeric', month: '2-digit' });
+  const safe     = escapeHtml(title);
 
-  const language = repo.language || 'Unknown';
-  const details = PROJECT_DETAILS[repo.name.toLowerCase()] || {};
-  const title = details.title || repo.name.replace(/-|_/g, ' ');
-  const description = details.description || repo.description || 'No description available.';
-  const key = repo.name.toLowerCase();
-  const rawHomepage = key in PROJECT_HOMEPAGES ? PROJECT_HOMEPAGES[key] : repo.homepage;
-  const homepage = rawHomepage && rawHomepage.trim() !== '' ? safeHttpUrl(rawHomepage.trim()) : '';
-  const hasHomepage = Boolean(homepage);
-  const repoUrl = safeHttpUrl(repo.html_url) || '#';
-  const isFeatured = FEATURED_REPOS.includes(repo.name.toLowerCase());
-  
-  // Extract primary topics/languages for tech tags
-  const topics = repo.topics || [];
-  const techTags = details.tech
-    ? details.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('')
-    : topics.length > 0 
-    ? topics.slice(0, 5).map(t => `<span>${escapeHtml(t)}</span>`).join('')
-    : `<span>${escapeHtml(language)}</span>`;
-
-  // Format dates
-  const updated = new Date(repo.updated_at);
-  const formattedDate = updated.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit' });
-  const imgSrc = projectImageFor(repo);
-  const safeName = escapeHtml(repo.name);
-
-  article.innerHTML = `
+  const card = document.createElement('article');
+  card.className = 'project-card github-project';
+  card.dataset.repo = repoKey(repo);
+  card.innerHTML = `
     <div class="project-img">
-      <img src="${escapeHtml(imgSrc)}"
-           class="${PROJECT_IMAGES[repo.name.toLowerCase()] ? '' : 'project-img--gh-preview'}"
-           alt="${safeName} preview"
-           loading="lazy"
-           width="600"
-           height="340"
-           onerror="this.onerror=null;this.src='${PROJECT_FALLBACK_IMG}';" />
-      <a href="${escapeHtml(repoUrl)}" 
-         target="_blank" 
-         rel="noopener noreferrer" 
-         class="project-gh-btn" 
-         aria-label="View ${safeName} on GitHub">
+      ${details.image
+        ? `<img src="${escapeHtml(details.image)}" alt="${safe} – screenshot" loading="lazy" decoding="async" width="960" height="576" />`
+        : projectCover(repo)}
+      ${live ? LIVE_BADGE : ''}
+      <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View ${safe} on GitHub">
         <i class="fab fa-github" aria-hidden="true"></i>
       </a>
     </div>
     <div class="project-body">
       <div class="project-top">
         <div>
-          <span class="project-date">${escapeHtml(formattedDate)}</span>
-          <h3>${escapeHtml(title)}</h3>
+          <span class="project-date"><span>Updated</span> ${escapeHtml(pushed)}</span>
+          <h3>${safe}</h3>
         </div>
-        ${isFeatured
-          ? '<span class="project-status project-status--live">Featured</span>'
-          : repo.stargazers_count > 0 ? `<span class="project-status project-status--live">★ ${Number(repo.stargazers_count) || 0}</span>` : ''}
+        ${stars ? `<span class="project-status project-status--live" aria-label="${stars} GitHub stars">★ ${stars}</span>` : ''}
       </div>
-      <p>${escapeHtml(description)}</p>
-      <div class="project-tech">
-        ${techTags}
-      </div>
+      <p>${escapeHtml(details.description || repo.description || 'No description available.')}</p>
+      <div class="project-tech">${tech.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
     </div>
-    ${hasHomepage || details.caseStudy ? `
-      <div class="project-footer">
-        ${hasHomepage ? `
-        <a href="${escapeHtml(homepage)}"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${details.caseStudy ? 'Live Site' : 'View Live Site'}
-        </a>` : ''}
-        ${details.caseStudy ? `
-        <a href="${escapeHtml(details.caseStudy)}" class="project-link project-link--case">
-          <i class="fas fa-book-open" aria-hidden="true"></i> Case Study
-        </a>` : ''}
-      </div>
-    ` : ''}
-  `;
-
-  return article;
+    <div class="project-footer">
+      ${live ? `
+      <a href="${escapeHtml(live)}" target="_blank" rel="noopener noreferrer" class="project-link project-link--live">
+        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Site
+      </a>` : ''}
+      ${details.caseStudy ? `
+      <a href="${escapeHtml(details.caseStudy)}" class="project-link project-link--case">
+        <i class="fas fa-book-open" aria-hidden="true"></i> Case Study
+      </a>` : ''}
+      ${!live || !details.caseStudy ? `
+      <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+        <i class="fab fa-github" aria-hidden="true"></i> Source Code
+      </a>` : ''}
+    </div>`;
+  return card;
 }
 
-async function loadGitHubProjects() {
+/* Put every project in the grid: the cards written in index.html plus one per
+   other repo; featured first, then by latest push. */
+function showRepos(repos) {
   const grid = $('.projects-grid');
   if (!grid) return;
+  $$('.github-project', grid).forEach(el => el.remove());
 
-  // Show loading indicator
-  const loader = document.createElement('div');
-  loader.className = 'github-loading';
-  loader.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading projects from GitHub...';
-  loader.style.cssText = 'grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-muted);';
-  grid.appendChild(loader);
-
-  const allRepos = await fetchGitHubRepos();
-  renderGitHubStats(allRepos);
-  const repos = allRepos.filter(repo => !HIDDEN_REPOS.has(repo.name.toLowerCase()));
-  
-  // Remove loader
-  loader.remove();
-
-  if (repos.length === 0) {
-    const errorMsg = document.createElement('div');
-    errorMsg.className = 'github-error';
-    errorMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Unable to load GitHub projects.';
-    errorMsg.style.cssText = 'grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-muted);';
-    grid.appendChild(errorMsg);
-    initProjectsPagination();
-    return;
-  }
-
-  // Add GitHub project cards to the grid; featured repos go first on page 1
-  const featured = [];
-  repos.forEach(repo => {
-    const card = createProjectCard(repo);
-    const rank = FEATURED_REPOS.indexOf(repo.name.toLowerCase());
-    if (rank === -1) grid.appendChild(card);
-    else featured[rank] = card;
+  const shown = repos.filter(isShownRepo).sort(byLatestPush);
+  const cards = new Map($$('.project-card', grid).map(card => [card.dataset.repo, card]));
+  shown.forEach(repo => {
+    const card = cards.get(repoKey(repo));
+    if (!card) { cards.set(repoKey(repo), createProjectCard(repo)); return; }
+    const live = repoLiveUrl(repo);
+    if (live && !$('.project-live', card)) $('.project-img', card).insertAdjacentHTML('beforeend', LIVE_BADGE);
+    if (!live) { $('.project-live', card)?.remove(); $('.project-link--live', card)?.remove(); }
   });
-  featured.filter(Boolean).reverse().forEach(card => grid.prepend(card));
 
-  // Re-run pagination with all projects (keeps the current page)
+  const rank = key => {
+    const f = CATALOG.featured.indexOf(key);
+    if (f !== -1) return f;
+    const i = shown.findIndex(repo => repoKey(repo) === key);
+    return CATALOG.featured.length + (i === -1 ? shown.length : i);
+  };
+  [...cards.entries()].sort((a, b) => rank(a[0]) - rank(b[0])).forEach(([key, card]) => {
+    card.dataset.type = CATALOG.repos[key]?.type || 'web';
+    grid.appendChild(card);
+  });
+
+  renderGitHubStats(repos);
+  renderShipStrip(repos);
   initProjectsPagination();
 }
 
-/* =============================================================
-   PROJECTS PAGINATION (6 per page)
-   ============================================================= */
-/* State lives outside the function so it can be called again (after the
-   GitHub cards arrive) without resetting the page or re-binding buttons.
-   The current page is kept in the URL (?page=N) so it survives a reload. */
-const projectsPager = { cards: [], current: 1, wanted: 1, bound: false };
+async function loadGitHubProjects() {
+  const stored = storedRepos();
+  if (stored.repos.length) showRepos(stored.repos);
+  else initProjectsPagination();                 // no snapshot: at least page the written cards
+  if (Date.now() - stored.at < GH_CACHE_MS) return;
 
-function readPageFromUrl() {
-  const n = parseInt(new URLSearchParams(location.search).get('page'), 10);
-  return Number.isInteger(n) && n > 0 ? n : 1;
+  const live = await fetchGitHubRepos();
+  if (live && JSON.stringify(live) !== JSON.stringify(stored.repos)) showRepos(live);
 }
 
-function writePageToUrl(page) {
+/* =============================================================
+   PROJECT FILTERS + PAGINATION
+   ============================================================= */
+/* State lives outside the function so it can be called again (after a GitHub
+   refresh) without resetting the view or re-binding buttons. The page and
+   filter are kept in the URL (?page=N&type=game) so they survive a reload. */
+const PER_PAGE = 6;
+const projectsPager = { filter: 'all', current: 1, wanted: 1, bound: false };
+
+function readProjectsUrl() {
+  const params = new URLSearchParams(location.search);
+  const n = parseInt(params.get('page'), 10);
+  const type = params.get('type');
+  return {
+    page: Number.isInteger(n) && n > 0 ? n : 1,
+    type: type === 'live' || CATALOG.types.some(([id]) => id === type) ? type : 'all',
+  };
+}
+
+function writeProjectsUrl({ current, filter }) {
   const url = new URL(location.href);
-  if (page > 1) url.searchParams.set('page', String(page));
+  if (current > 1) url.searchParams.set('page', String(current));
   else url.searchParams.delete('page');
+  if (filter !== 'all') url.searchParams.set('type', filter);
+  else url.searchParams.delete('type');
   history.replaceState(history.state, '', url);
 }
+
+const matchesFilter = (card, filter) =>
+  filter === 'all' || (filter === 'live' ? !!$('.project-live', card) : card.dataset.type === filter);
 
 function initProjectsPagination() {
   const grid = $('.projects-grid');
@@ -574,46 +587,82 @@ function initProjectsPagination() {
   const pagesWrap = $('#pagination-pages');
   const prevBtn   = $('#pagination-prev');
   const nextBtn   = $('#pagination-next');
-  const perPage   = 6;
+  const filters   = $('#project-filters');
   const state     = projectsPager;
 
-  state.cards = $$('.project-card', grid);
-  const pages = Math.max(1, Math.ceil(state.cards.length / perPage));
+  if (!state.bound) {
+    const fromUrl = readProjectsUrl();
+    state.wanted = fromUrl.page;
+    state.filter = fromUrl.type;
+  }
 
-  if (!state.bound) state.wanted = readPageFromUrl();
-  // Use the page asked for (URL or last click) once enough cards exist
-  state.current = Math.min(state.wanted, pages);
+  const allCards = () => $$('.project-card', grid);
+  const view = () => allCards().filter(card => matchesFilter(card, state.filter));
+  /* The unfiltered first page opens with one extra-wide spotlight card */
+  const firstPageSize = () => PER_PAGE + (state.filter === 'all' ? 1 : 0);
+  const pageCount = () => 1 + Math.max(0, Math.ceil((view().length - firstPageSize()) / PER_PAGE));
 
   function goTo(page) {
     state.current = state.wanted = page;
-    writePageToUrl(page);
+    writeProjectsUrl(state);
     render();
     animatePageIn();
     scrollGridIntoView();
   }
 
+  function setFilter(filter) {
+    state.filter = filter;
+    state.current = state.wanted = 1;
+    writeProjectsUrl(state);
+    render();
+    animatePageIn();
+  }
+
   function animatePageIn() {
     if (prefersReducedMotion) return;
-    state.cards.filter(c => !c.classList.contains('hidden')).forEach((card, i) => {
+    allCards().filter(c => !c.classList.contains('hidden')).forEach((card, i) => {
       card.classList.remove('page-enter');
       void card.offsetWidth; // restart the animation
-      card.style.animationDelay = `${i * 70}ms`;
+      card.style.animationDelay = `${i * 60}ms`;
       card.classList.add('page-enter');
       card.addEventListener('animationend', () => card.classList.remove('page-enter'), { once: true });
     });
   }
 
-  function render() {
-    const current = state.current;
-    let idx = 0;
-    state.cards.forEach((card, i) => {
-      const show = Math.floor(i / perPage) + 1 === current;
-      card.classList.toggle('hidden', !show);
-      if (show) {
-        card.style.order = String(idx++);
-        card.classList.add('is-visible');
-      }
+  function renderFilters() {
+    if (!filters) return;
+    const cards = allCards();
+    const options = [['all', 'All'], ['live', 'Live now'], ...CATALOG.types]
+      .map(([id, label]) => ({ id, label, count: cards.filter(c => matchesFilter(c, id)).length }))
+      .filter(o => o.count);
+    /* Same chips as before: update them in place so keyboard focus is kept */
+    if ($$('button', filters).map(b => b.dataset.filter).join() !== options.map(o => o.id).join()) {
+      filters.innerHTML = options.map(o =>
+        `<button type="button" class="filter-chip" data-filter="${o.id}"><span>${escapeHtml(o.label)}</span> <em></em></button>`).join('');
+    }
+    options.forEach(o => {
+      const btn = $(`[data-filter="${o.id}"]`, filters);
+      btn.setAttribute('aria-pressed', String(o.id === state.filter));
+      $('em', btn).textContent = o.count;
     });
+  }
+
+  function render() {
+    const cards = view();
+    const pages = pageCount();
+    const first = firstPageSize();
+    // Use the page asked for (URL or last click) once enough cards exist
+    const current = state.current = Math.min(state.wanted, pages);
+    const from = current === 1 ? 0 : first + (current - 2) * PER_PAGE;
+    const visible = new Set(cards.slice(from, current === 1 ? first : from + PER_PAGE));
+
+    allCards().forEach(card => {
+      card.classList.toggle('hidden', !visible.has(card));
+      card.classList.toggle('is-spotlight', state.filter === 'all' && card === cards[0]);
+      if (visible.has(card)) card.classList.add('is-visible');
+    });
+    renderFilters();
+    pagination.hidden = pages === 1;
 
     /* rebuild page number buttons (windowed: 1 … 3 4 5 … 7) */
     pagesWrap.innerHTML = '';
@@ -650,24 +699,21 @@ function initProjectsPagination() {
 
     prevBtn.disabled = current === 1;
     nextBtn.disabled = current === pages;
-    prevBtn.setAttribute('aria-disabled', String(current === 1));
-    nextBtn.setAttribute('aria-disabled', String(current === pages));
   }
 
   /* After changing page, bring the top of the project grid into view */
   function scrollGridIntoView() {
-    const top = grid.getBoundingClientRect().top + window.scrollY - 90;
+    const top = (filters || grid).getBoundingClientRect().top + window.scrollY - 90;
     if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: 'smooth' });
   }
 
-  // Bind prev/next once; they read the shared state, so re-init is safe
+  // Bind once; the handlers read the shared state, so re-init is safe
   if (!state.bound) {
-    prevBtn?.addEventListener('click', () => {
-      if (state.current > 1) goTo(state.current - 1);
-    });
-    nextBtn?.addEventListener('click', () => {
-      const total = Math.ceil(state.cards.length / perPage);
-      if (state.current < total) goTo(state.current + 1);
+    prevBtn.addEventListener('click', () => { if (state.current > 1) goTo(state.current - 1); });
+    nextBtn.addEventListener('click', () => { if (state.current < pageCount()) goTo(state.current + 1); });
+    filters?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]');
+      if (btn && btn.dataset.filter !== state.filter) setFilter(btn.dataset.filter);
     });
     state.bound = true;
   }
@@ -1034,7 +1080,7 @@ function initMotion() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   const CARD_SEL = '.project-card, .service-card, .certificate-card, .timeline-card, .about-card';
-  const TILT_SEL = '.project-card, .service-card';
+  const TILT_SEL = '.project-card:not(.is-spotlight), .service-card';
   const MAX_TILT = 6; // degrees
 
   /* Spotlight + 3D tilt (delegated, so GitHub cards added later work too) */
@@ -1111,7 +1157,7 @@ function initCommandPalette() {
     const projects = $$('.projects-grid .project-card').map(card => {
       const title = $('h3', card)?.textContent.trim() || 'Project';
       const caseLink = $('.project-link--case', card);
-      const live = $('a.project-link:not(.project-link--case)', card);
+      const live = $('.project-link--live', card);
       const gh = $('.project-gh-btn', card);
       const href = caseLink?.getAttribute('href') || live?.href || gh?.href;
       const internal = !!caseLink;
@@ -1136,7 +1182,7 @@ function initCommandPalette() {
       { icon: 'fab fa-github', label: 'GitHub', hint: '@RITH-1437', url: 'https://github.com/RITH-1437' },
       { icon: 'fab fa-linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/nairith-rin-4889933b3/' },
       { icon: 'fab fa-telegram', label: 'Telegram', url: 'https://t.me/rith1506' },
-      { icon: 'fas fa-briefcase', label: 'Services website', url: 'https://rin-nairith-services.vercel.app/' },
+      { icon: 'fas fa-briefcase', label: 'Services website', url: 'https://2brothers-services.vercel.app/' },
     ].map(l => ({ group: 'Links', ...l, run: () => openUrl(l.url) }));
 
     return [...sections, ...projects, ...actions, ...links];
@@ -1301,8 +1347,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTyping();
   initMotion();
   initScrollAnimations();
-  initProjectsPagination(); // paginate the static cards straight away
-  loadGitHubProjects();     // then add GitHub cards and re-paginate
+  loadGitHubProjects();
   initBackToTop();
   initFooter();
   initCursor();

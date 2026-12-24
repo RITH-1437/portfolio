@@ -4,6 +4,7 @@
   "description": "Professional Portfolio Website",
   "scripts": {
     "build": "node build.js",
+    "sync": "node scripts/sync-github.js",
     "dev": "npx serve . -p 3000"
   },
   "keywords": ["portfolio", "website"],

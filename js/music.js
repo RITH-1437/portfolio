@@ -208,6 +208,17 @@
       const savedOpen = store('local', 'np');
       setOpen(savedOpen ? savedOpen === 'open' : window.matchMedia('(min-width: 769px)').matches, { save: false });
 
+      /* It covers page text, so unless the visitor chose to keep it open it
+         tucks itself away once they scroll past the hero. */
+      if (!savedOpen && open) {
+        const tuck = () => {
+          if (window.scrollY < window.innerHeight * 0.6 || card.matches(':hover, :focus-within')) return;
+          window.removeEventListener('scroll', tuck);
+          if (open && !store('local', 'np')) setOpen(false, { save: false });
+        };
+        window.addEventListener('scroll', tuck, { passive: true });
+      }
+
       // Continue from where the previous page left off
       const at = parseFloat(store('session', 'np-time'));
       if (at > 0) {

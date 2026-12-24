@@ -21,18 +21,18 @@
     <meta property="og:title" content="RIN Nairith | Web &amp; Software Developer in Phnom Penh, Cambodia" />
     <meta property="og:description" content="RIN Nairith (Nairith Rin), web &amp; software developer in Phnom Penh, Cambodia. I build websites, web apps, APIs and business systems with Laravel, Vue.js and PHP." />
     <meta property="og:url" content="https://rin-nairith.vercel.app/" />
-    <meta property="og:image" content="https://rin-nairith.vercel.app/images/me/me-07.jpg" />
-    <meta property="og:image:width" content="960" />
-    <meta property="og:image:height" content="1280" />
+    <meta property="og:image" content="https://rin-nairith.vercel.app/images/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RIN Nairith — Software Developer" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="km_KH" />
 
     <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RIN Nairith | Web &amp; Software Developer in Phnom Penh, Cambodia" />
     <meta name="twitter:description" content="RIN Nairith (Nairith Rin), web &amp; software developer in Phnom Penh, Cambodia. I build websites, web apps, APIs and business systems with Laravel, Vue.js and PHP." />
-    <meta name="twitter:image" content="https://rin-nairith.vercel.app/images/me/me-07.jpg" />
+    <meta name="twitter:image" content="https://rin-nairith.vercel.app/images/og-card.jpg" />
 
     <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
@@ -71,7 +71,7 @@
           "@id": "https://rin-nairith.vercel.app/#profilepage",
           "url": "https://rin-nairith.vercel.app/",
           "name": "RIN Nairith | Web & Software Developer in Phnom Penh, Cambodia",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-24",
           "isPartOf": { "@id": "https://rin-nairith.vercel.app/#website" },
           "mainEntity": { "@id": "https://rin-nairith.vercel.app/#person" }
         },
@@ -98,9 +98,13 @@
             "https://www.linkedin.com/in/nairith-rin-4889933b3/",
             "https://t.me/rith1506",
             "https://web.facebook.com/nairith.rin.2025/",
-            "https://packagist.org/packages/rith-1437/zeroping",
-            "https://rin-nairith-services.vercel.app/"
+            "https://packagist.org/packages/rith-1437/zeroping"
           ],
+          "affiliation": {
+            "@type": "Organization",
+            "name": "2Brothers Services",
+            "url": "https://2brothers-services.vercel.app/"
+          },
           "makesOffer": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development", "serviceType": "Website development", "areaServed": "Cambodia" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full-Stack Web App Development", "serviceType": "Web application development", "areaServed": "Cambodia" } },
@@ -139,6 +143,7 @@
     </script>
   </head>
   <body>
+    <script>/* saved light theme, before first paint */ try { if (localStorage.getItem('theme') === 'light') document.body.dataset.theme = 'light'; } catch (e) {}</script>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Navigation -->
@@ -193,7 +198,7 @@
           <div class="hero-text" data-animate="fade-up">
             <div class="hero-badge">
               <span class="badge-dot"></span>
-              <span>Open to work · let's build something cool</span>
+              <span>Open for freelance work</span>
             </div>
             <h1>
               Hey, I'm <span class="text-gradient">RIN Nairith</span> <span class="wave" aria-hidden="true">👋</span>
@@ -213,14 +218,14 @@
             </ul>
             <div class="hero-cta">
               <a href="#projects" class="btn btn-primary">See my work</a>
-              <a href="https://rin-nairith-services.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="View my professional services website (opens in a new tab)">
+              <a href="https://2brothers-services.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="View my professional services website (opens in a new tab)">
                 My services <i class="fas fa-external-link-alt" aria-hidden="true"></i>
               </a>
               <a href="#contact" class="btn btn-ghost">Let's talk</a>
             </div>
             <div class="hero-stats">
               <div class="stat-item">
-                <span class="stat-num">25+</span>
+                <span class="stat-num">35+</span>
                 <span class="stat-label">Projects shipped</span>
               </div>
               <div class="stat-divider" aria-hidden="true"></div>
@@ -230,7 +235,7 @@
               </div>
               <div class="stat-divider" aria-hidden="true"></div>
               <div class="stat-item">
-                <span class="stat-num">10+</span>
+                <span class="stat-num">15+</span>
                 <span class="stat-label">Tech stacks</span>
               </div>
             </div>
@@ -270,6 +275,8 @@
       </a>
     </section>
 
+    <!-- Latest projects strip (filled by script.js from GitHub) -->
+    <nav class="ship-strip" id="ship-strip" aria-label="Latest projects" hidden></nav>
 
     <!-- About -->
     <section id="about" class="about section">
@@ -338,7 +345,10 @@
               <span class="chip">HTML5</span>
               <span class="chip">CSS3</span>
               <span class="chip">JavaScript</span>
+              <span class="chip">TypeScript</span>
               <span class="chip">Vue.js</span>
+              <span class="chip">React</span>
+              <span class="chip">Next.js</span>
               <span class="chip">Bootstrap</span>
               <span class="chip">TailwindCSS</span>
             </div>
@@ -353,6 +363,7 @@
               <span class="chip">Java</span>
               <span class="chip">Spring Boot</span>
               <span class="chip">C# .NET</span>
+              <span class="chip">Python</span>
             </div>
           </div>
 
@@ -361,6 +372,8 @@
             <div class="skill-chips">
               <span class="chip">MySQL</span>
               <span class="chip">PostgreSQL</span>
+              <span class="chip">SQL Server</span>
+              <span class="chip">SQLite</span>
               <span class="chip">Database Design</span>
               <span class="chip">ORM</span>
             </div>
@@ -386,6 +399,18 @@
               <span class="chip">Composer</span>
               <span class="chip">Vercel</span>
               <span class="chip">Postman</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title"><i class="fas fa-gamepad" aria-hidden="true"></i> Games &amp; Motion</h3>
+            <div class="skill-chips">
+              <span class="chip">Three.js</span>
+              <span class="chip">Phaser 3</span>
+              <span class="chip">Canvas</span>
+              <span class="chip">Matter.js</span>
+              <span class="chip">GSAP</span>
+              <span class="chip">Framer Motion</span>
             </div>
           </div>
 
@@ -520,17 +545,24 @@
             </div>
             <div class="gh-langs-bar" role="img" aria-label="Share of public repositories by main language"></div>
             <ul class="gh-langs-legend"></ul>
+            <p class="gh-latest" id="gh-latest" hidden>
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span>Latest push</span>
+              <a href="https://github.com/RITH-1437" target="_blank" rel="noopener noreferrer" data-no-i18n></a>
+              <time data-no-i18n></time>
+            </p>
           </div>
           <figure class="gh-chart">
             <img src="https://ghchart.rshah.org/84cc16/RITH-1437" alt="GitHub contribution graph for the past year" loading="lazy" width="663" height="104" onerror="this.closest('.gh-chart').remove()" />
           </figure>
         </div>
+        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects"></div>
         <div class="projects-grid">
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="rin-nairith-services" data-animate="fade-up">
             <div class="project-img">
-              <img src="./images/service.png" alt="RIN Nairith web development services website – screenshot" loading="lazy" width="600" height="340" />
-              <a href="https://github.com/RITH-1437/rin-nairith-services" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View the services website source on GitHub">
+              <img src="images/projects/2brothers-services.webp" alt="2Brothers Services company website – screenshot" loading="lazy" decoding="async" width="960" height="576" />
+              <a href="https://github.com/RITH-1437/rin-nairith-services" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View 2Brothers Services on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
             </div>
@@ -538,25 +570,28 @@
               <div class="project-top">
                 <div>
                   <span class="project-date">2026 &middot; Live platform</span>
-                  <h3>RIN Nairith &mdash; Professional Services Platform</h3>
+                  <h3>2Brothers Services &ndash; Company Website</h3>
                 </div>
-                <span class="project-status project-status--service">Personal Product</span>
+                <span class="project-status project-status--service">Company site</span>
               </div>
-              <p>My dedicated services website where visitors can explore my services, development process, transparent pricing, about, FAQ, and contact &mdash; a one-stop place to start a project with me.</p>
+              <p>Website of 2Brothers Services, our two-person web and software studio in Phnom Penh: services, process, pricing, past work, and a contact form that reaches us on Telegram and email.</p>
               <div class="project-tech">
-                <span>Services</span><span>Process</span><span>Pricing</span><span>About</span><span>FAQ</span><span>Contact</span>
+                <span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Framer Motion</span><span>Telegram Bot API</span>
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://rin-nairith-services.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit the RIN Nairith services website (opens in a new tab)">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Visit Live Site
+              <a href="https://2brothers-services.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link project-link--live" aria-label="Visit the 2Brothers Services website (opens in a new tab)">
+                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Site
+              </a>
+              <a href="https://github.com/RITH-1437/rin-nairith-services" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
               </a>
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="devscore-ai" data-animate="fade-up">
             <div class="project-img">
-              <img src="./images/gitradar.png" alt="GitRadar AI GitHub portfolio analyzer built with Laravel – screenshot" loading="lazy" width="600" height="340" />
+              <img src="images/projects/gitradar.webp" alt="GitRadar AI GitHub portfolio analyzer built with Laravel – screenshot" loading="lazy" decoding="async" width="960" height="576" />
               <a href="https://github.com/RITH-1437/devscore-ai" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View GitRadar on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
@@ -567,7 +602,6 @@
                   <span class="project-date">07/2026 – 08/2026</span>
                   <h3>GitRadar – AI GitHub Portfolio Analysis</h3>
                 </div>
-                <span class="project-status project-status--unavailable">Unavailable</span>
               </div>
               <p>Full-stack platform that connects to your GitHub account, analyzes repositories and development activity, and turns raw GitHub stats into a scored portfolio with actionable insights — built with user-specific OAuth and secure multi-user data isolation.</p>
               <div class="project-tech">
@@ -575,15 +609,15 @@
               </div>
             </div>
             <div class="project-footer">
-              <span class="project-link project-link--disabled">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Live Site
-              </span>
+              <a href="https://github.com/RITH-1437/devscore-ai" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
+              </a>
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="gokh" data-animate="fade-up">
             <div class="project-img">
-              <img src="./images/gokh.png" alt="GoKH Cambodia trip planner built with Vue.js – screenshot" loading="lazy" width="600" height="340" />
+              <img src="images/projects/gokh.webp" alt="GoKH Cambodia trip planner built with Vue.js – screenshot" loading="lazy" decoding="async" width="960" height="576" />
               <a href="https://github.com/RITH-1437/gokh" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View GoKH on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
@@ -602,7 +636,7 @@
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://gokh.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Visit the GoKH live site (opens in a new tab)">
+              <a href="https://gokh.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link project-link--live" aria-label="Visit the GoKH live site (opens in a new tab)">
                 <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Site
               </a>
               <a href="projects/gokh.html" class="project-link project-link--case" aria-label="Read the GoKH case study">
@@ -611,9 +645,9 @@
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="zeroping" data-animate="fade-up">
             <div class="project-img">
-              <img src="./images/zeroping.png" alt="ZeroPing open-source PHP MVC framework – screenshot" loading="lazy" width="600" height="340" />
+              <img src="images/projects/zeroping.webp" alt="ZeroPing open-source PHP MVC framework – screenshot" loading="lazy" decoding="async" width="960" height="576" />
               <a href="https://github.com/RITH-1437/ZeroPing" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View ZeroPing on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
@@ -624,7 +658,6 @@
                   <span class="project-date">06/2026 – Present</span>
                   <h3>ZeroPing – PHP Framework</h3>
                 </div>
-                <span class="project-status project-status--unavailable">Unavailable</span>
               </div>
               <p>Open-source PHP MVC framework with CLI scaffolding, custom ORM, service container, middleware pipeline, queue system, and full CI/CD deployment on Docker + AWS EC2.</p>
               <div class="project-tech">
@@ -632,18 +665,18 @@
               </div>
             </div>
             <div class="project-footer">
-              <span class="project-link project-link--disabled">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Docs Site
-              </span>
+              <a href="https://github.com/RITH-1437/ZeroPing" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
+              </a>
               <a href="projects/zeroping.html" class="project-link project-link--case" aria-label="Read the ZeroPing case study">
                 <i class="fas fa-book-open" aria-hidden="true"></i> Case Study
               </a>
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="prompthub" data-animate="fade-up">
             <div class="project-img">
-              <img src="./images/prompthub.png" alt="PromptHub AI prompt sharing platform built with Laravel – screenshot" loading="lazy" width="600" height="340" />
+              <img src="images/projects/prompthub.webp" alt="PromptHub AI prompt sharing platform built with Laravel – screenshot" loading="lazy" decoding="async" width="960" height="576" />
               <a href="https://github.com/RITH-1437/prompthub" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View PromptHub on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
@@ -654,7 +687,6 @@
                   <span class="project-date">05/2026 – 06/2026</span>
                   <h3>PromptHub – AI Prompt Platform</h3>
                 </div>
-                <span class="project-status project-status--unavailable">Unavailable</span>
               </div>
               <p>Full-stack AI prompt sharing platform with user auth, public profiles, analytics, leaderboards, and avatar uploads. Deployed on AWS EC2 with Nginx, PHP-FPM, and SSL/HTTPS.</p>
               <div class="project-tech">
@@ -662,15 +694,15 @@
               </div>
             </div>
             <div class="project-footer">
-              <span class="project-link project-link--disabled">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Live Site
-              </span>
+              <a href="https://github.com/RITH-1437/prompthub" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
+              </a>
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="todo_app" data-animate="fade-up">
             <div class="project-img">
-              <img src="./images/todo.png" alt="PHP todo app deployed on AWS EC2 – screenshot" loading="lazy" width="600" height="340" />
+              <img src="images/projects/todo.webp" alt="PHP todo app deployed on AWS EC2 – screenshot" loading="lazy" decoding="async" width="960" height="576" />
               <a href="https://github.com/RITH-1437/todo_app" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View Todo App on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
@@ -681,7 +713,6 @@
                   <span class="project-date">05/2026 – 06/2026</span>
                   <h3>AWS Todo App Deployment</h3>
                 </div>
-                <span class="project-status project-status--unavailable">Unavailable</span>
               </div>
               <p>Full-stack todo management app deployed on AWS EC2 with Apache2, SSL, custom domain, and GitHub deployment workflow. Features auth, comments, and profile management.</p>
               <div class="project-tech">
@@ -689,16 +720,20 @@
               </div>
             </div>
             <div class="project-footer">
-              <span class="project-link project-link--disabled">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Live Site
-              </span>
+              <a href="https://github.com/RITH-1437/todo_app" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
+              </a>
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="coffee_aroma_spring" data-animate="fade-up">
             <div class="project-img">
-              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=340&fit=crop" alt="Coffee Aroma coffee ordering app built with Spring Boot" loading="lazy" width="600" height="340" />
-              <a href="https://github.com/RITH-1437/coffee_aroma_spring.git" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View Coffee Aroma on GitHub">
+              <div class="project-cover" style="--c:#d08b3a" aria-hidden="true">
+                <i class="fas fa-mug-hot"></i>
+                <span class="project-cover-path" data-no-i18n>RITH-1437/<b>coffee_aroma_spring</b></span>
+                <span class="project-cover-lang" data-no-i18n>Spring Boot</span>
+              </div>
+              <a href="https://github.com/RITH-1437/coffee_aroma_spring" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View Coffee Aroma on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
             </div>
@@ -714,9 +749,14 @@
                 <span>Spring Boot</span><span>MySQL</span><span>Telegram Bot API</span><span>HTML/CSS/JS</span>
               </div>
             </div>
+            <div class="project-footer">
+              <a href="https://github.com/RITH-1437/coffee_aroma_spring" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
+              </a>
+            </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="cpu-scheduling" data-animate="fade-up">
             <div class="project-img">
               <img src="./images/cpu-scheduling.jpg" alt="CPU scheduling visualizer (FCFS, SJF, Round Robin) – screenshot" loading="lazy" width="600" height="340" />
               <a href="https://github.com/RITH-1437/cpu-scheduling" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View CPU Scheduler on GitHub">
@@ -736,16 +776,23 @@
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://rith-1437.github.io/cpu-scheduling/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Open the CPU Scheduling Visualizer (opens in a new tab)">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Live Site
+              <a href="https://rith-1437.github.io/cpu-scheduling/" target="_blank" rel="noopener noreferrer" class="project-link project-link--live" aria-label="Open the CPU Scheduling Visualizer (opens in a new tab)">
+                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Site
+              </a>
+              <a href="https://github.com/RITH-1437/cpu-scheduling" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
               </a>
             </div>
           </article>
 
-          <article class="project-card" data-animate="fade-up">
+          <article class="project-card" data-repo="file_extension" data-animate="fade-up">
             <div class="project-img">
-              <img src="https://opengraph.githubassets.com/1/RITH-1437/File_Extension" class="project-img--gh-preview" alt="File Extension Validator GitHub repository preview" loading="lazy" width="600" height="340" />
-              <a href="https://github.com/RITH-1437/File_Extension.git" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View File Validator on GitHub">
+              <div class="project-cover" style="--c:#d08b3a" aria-hidden="true">
+                <i class="fas fa-file-shield"></i>
+                <span class="project-cover-path" data-no-i18n>RITH-1437/<b>File_Extension</b></span>
+                <span class="project-cover-lang" data-no-i18n>Java</span>
+              </div>
+              <a href="https://github.com/RITH-1437/File_Extension" target="_blank" rel="noopener noreferrer" class="project-gh-btn" aria-label="View File Validator on GitHub">
                 <i class="fab fa-github" aria-hidden="true"></i>
               </a>
             </div>
@@ -760,6 +807,11 @@
               <div class="project-tech">
                 <span>Java</span><span>Regex</span><span>GUI</span><span>Validation</span>
               </div>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/RITH-1437/File_Extension" target="_blank" rel="noopener noreferrer" class="project-link project-link--src">
+                <i class="fab fa-github" aria-hidden="true"></i> Source Code
+              </a>
             </div>
           </article>
 
@@ -843,7 +895,7 @@
               <h3>Need a Developer?</h3>
               <p>Explore my services, process, pricing, and ways to work with me on my dedicated services platform.</p>
             </div>
-            <a href="https://rin-nairith-services.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View my professional services website (opens in a new tab)">
+            <a href="https://2brothers-services.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View my professional services website (opens in a new tab)">
               View My Services <i class="fas fa-external-link-alt" aria-hidden="true"></i>
             </a>
           </div>
@@ -1144,11 +1196,13 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/hero-badge.js"></script>
-    <script src="js/blog-wheel.js"></script>
-    <script src="js/music.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/projects.js"></script>
+    <script defer src="js/repos-data.js"></script>
+    <script defer src="js/script.js"></script>
+    <script defer src="js/hero-badge.js"></script>
+    <script defer src="js/blog-wheel.js"></script>
+    <script defer src="js/music.js"></script>
   </body>
 </html>

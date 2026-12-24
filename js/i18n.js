@@ -29,7 +29,7 @@ const KM = {
 
   /* ── Hero ── */
   'Available for opportunities': 'ត្រៀមខ្លួនសម្រាប់ឱកាសការងារ',
-  "Open to work · let's build something cool": 'ត្រៀមខ្លួនធ្វើការ · មកបង្កើតអ្វីឡូយៗជាមួយគ្នា',
+  'Open for freelance work': 'ទទួលការងារ Freelance',
   "I'm": 'ខ្ញុំគឺ',
   "Hey, I'm": 'សួស្តី ខ្ញុំគឺ',
   'hero.desc': 'Gen Z <strong>អ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធី</strong> មកពី <strong>ភ្នំពេញ កម្ពុជា</strong> 🇰🇭។ ខ្ញុំបង្កើតគេហទំព័រ Web App, API និងប្រព័ន្ធអាជីវកម្ម ដោយប្រើ Laravel, Vue.js និង PHP ហើយដាក់ឱ្យដំណើរការលើ Cloud។',
@@ -82,6 +82,7 @@ const KM = {
   'DevOps & Cloud': 'DevOps និង Cloud',
   'Tools': 'ឧបករណ៍',
   'Database Design': 'ការរចនាមូលដ្ឋានទិន្នន័យ',
+  'Games & Motion': 'ហ្គេម និងចលនា',
 
   /* ── Experience ── */
   'title.experience': 'ដំណើរអាជីព',
@@ -126,23 +127,29 @@ const KM = {
   'Years on GitHub': 'ឆ្នាំនៅលើ GitHub',
   'Most-used languages': 'ភាសាដែលប្រើច្រើនបំផុត',
   'Other': 'ផ្សេងៗ',
-  'Loading projects from GitHub...': 'កំពុងផ្ទុកគម្រោងពី GitHub...',
-  'Unable to load GitHub projects.': 'មិនអាចផ្ទុកគម្រោងពី GitHub បានទេ។',
+  'Latest push': 'បញ្ចូលកូដចុងក្រោយ',
+  'Latest projects': 'គម្រោងថ្មីៗ',
+  'Filter projects': 'ត្រងគម្រោង',
+  'All': 'ទាំងអស់',
+  'Live now': 'កំពុងដំណើរការ',
+  'Live': 'ដំណើរការ',
+  'Web apps': 'កម្មវិធីគេហទំព័រ',
+  'Games': 'ហ្គេម',
+  'Learning': 'ការសិក្សា',
+  'AI & bots': 'AI និង Bot',
+  'Creative': 'ច្នៃប្រឌិត',
+  'Dev tools': 'ឧបករណ៍អ្នកអភិវឌ្ឍន៍',
+  'Updated': 'កែប្រែ',
+  'Source Code': 'កូដប្រភព',
   '2026 · Live platform': '2026 · កំពុងដំណើរការ',
-  'RIN Nairith — Professional Services Platform': 'RIN Nairith — វេទិកាសេវាកម្មវិជ្ជាជីវៈ',
-  'Personal Product': 'ផលិតផលផ្ទាល់ខ្លួន',
-  'My dedicated services website where visitors can explore my services, development process, transparent pricing, about, FAQ, and contact — a one-stop place to start a project with me.':
-    'គេហទំព័រសេវាកម្មរបស់ខ្ញុំ ដែលអ្នកទស្សនាអាចស្វែងយល់ពីសេវាកម្ម ដំណើរការអភិវឌ្ឍន៍ តម្លៃច្បាស់លាស់ អំពីខ្ញុំ សំណួរញឹកញាប់ និងទំនាក់ទំនង — ជាកន្លែងតែមួយសម្រាប់ចាប់ផ្តើមគម្រោងជាមួយខ្ញុំ។',
-  'Process': 'ដំណើរការ',
-  'Pricing': 'តម្លៃ',
-  'FAQ': 'សំណួរញឹកញាប់',
-  'Visit Live Site': 'ចូលមើលគេហទំព័រ',
+  '2Brothers Services – Company Website': '2Brothers Services – គេហទំព័រក្រុមហ៊ុន',
+  'Company site': 'គេហទំព័រក្រុមហ៊ុន',
+  'Website of 2Brothers Services, our two-person web and software studio in Phnom Penh: services, process, pricing, past work, and a contact form that reaches us on Telegram and email.':
+    'គេហទំព័ររបស់ 2Brothers Services ដែលជាក្រុមអភិវឌ្ឍគេហទំព័រ និងកម្មវិធីមានគ្នាពីរនាក់នៅភ្នំពេញ៖ សេវាកម្ម ដំណើរការ តម្លៃ ស្នាដៃ និងទម្រង់ទំនាក់ទំនងដែលផ្ញើមកយើងតាម Telegram និងអ៊ីមែល។',
   'GitRadar – AI GitHub Portfolio Analysis': 'GitRadar – វិភាគ GitHub Portfolio ដោយ AI',
-  'Unavailable': 'មិនទាន់អាចប្រើបាន',
   'Full-stack platform that connects to your GitHub account, analyzes repositories and development activity, and turns raw GitHub stats into a scored portfolio with actionable insights — built with user-specific OAuth and secure multi-user data isolation.':
     'វេទិកា Full-stack ដែលភ្ជាប់ទៅគណនី GitHub របស់អ្នក វិភាគ repositories និងសកម្មភាពអភិវឌ្ឍន៍ ហើយបំលែងស្ថិតិ GitHub ទៅជា portfolio ដែលមានពិន្ទុ និងការណែនាំដែលអាចអនុវត្តបាន — ប្រើ OAuth តាមអ្នកប្រើម្នាក់ៗ និងការបំបែកទិន្នន័យអ្នកប្រើច្រើននាក់ដោយសុវត្ថិភាព។',
   'AI Analysis': 'ការវិភាគដោយ AI',
-  'View Live Site': 'មើលគេហទំព័រ',
   '08/2026 – Present': '08/2026 – បច្ចុប្បន្ន',
   '06/2026 – Present': '06/2026 – បច្ចុប្បន្ន',
   'GoKH – Cambodia Trip Planner': 'GoKH – កម្មវិធីរៀបចំដំណើរកម្សាន្តនៅកម្ពុជា',
@@ -154,7 +161,6 @@ const KM = {
   'Case Study': 'ករណីសិក្សា',
   'Open-source PHP MVC framework with CLI scaffolding, custom ORM, service container, middleware pipeline, queue system, and full CI/CD deployment on Docker + AWS EC2.':
     'PHP MVC framework កូដចំហ ដែលមាន CLI scaffolding, ORM ផ្ទាល់ខ្លួន, service container, middleware pipeline, ប្រព័ន្ធ queue និងការដាក់ដំណើរការ CI/CD ពេញលេញលើ Docker + AWS EC2។',
-  'Docs Site': 'គេហទំព័រឯកសារ',
   'PromptHub – AI Prompt Platform': 'PromptHub – វេទិកា AI Prompt',
   'Full-stack AI prompt sharing platform with user auth, public profiles, analytics, leaderboards, and avatar uploads. Deployed on AWS EC2 with Nginx, PHP-FPM, and SSL/HTTPS.':
     'វេទិកាចែករំលែក AI prompt ពេញលេញ មានការចូលគណនី ប្រវត្តិរូបសាធារណៈ ស្ថិតិ តារាងចំណាត់ថ្នាក់ និងការផ្ទុករូបតំណាង។ ដាក់ដំណើរការលើ AWS EC2 ជាមួយ Nginx, PHP-FPM និង SSL/HTTPS។',
@@ -180,41 +186,83 @@ const KM = {
   'Khmer / English': 'ខ្មែរ / អង់គ្លេស',
   // Cards built from GitHub repo data (repo name + repo description)
   'No description available.': 'មិនទាន់មានការពិពណ៌នា។',
-  'microsoft office learning': 'Office Academy – រៀន Microsoft Office',
+  'Office Academy – Word & Excel': 'Office Academy – រៀន Microsoft Office',
   'Interactive beginner-friendly Microsoft Word & Excel learning platform for administrative skills.':
     'វេទិកាអន្តរកម្មសម្រាប់រៀន Microsoft Word និង Excel ងាយស្រួលសម្រាប់អ្នកចាប់ផ្តើម ដើម្បីពង្រឹងជំនាញការងាររដ្ឋបាល។',
-  'motion lab': 'Motion Lab – មន្ទីរពិសោធន៍ចលនា',
+  'Motion Lab': 'Motion Lab – មន្ទីរពិសោធន៍ចលនា',
   'Interactive creative technology laboratory for exploring, experimenting with, and customizing modern 3D animations, WebGL effects, particles, and motion experiences.':
     'មន្ទីរពិសោធន៍បច្ចេកវិទ្យាច្នៃប្រឌិតអន្តរកម្ម សម្រាប់ស្វែងយល់ សាកល្បង និងកែសម្រួលចលនា 3D ទំនើប បែបផែន WebGL ភាគល្អិត និងបទពិសោធន៍ចលនា។',
-  'educore': 'EduCore – ប្រព័ន្ធរដ្ឋបាលសាកលវិទ្យាល័យ',
+  'EduCore – University Platform': 'EduCore – ប្រព័ន្ធរដ្ឋបាលសាកលវិទ្យាល័យ',
   'University digital administration platform built with Laravel and Vue.js.':
     'វេទិការដ្ឋបាលឌីជីថលសម្រាប់សាកលវិទ្យាល័យ បង្កើតដោយ Laravel និង Vue.js។',
-  'omni academic telegram agent': 'Omni Academic – Telegram Bot',
+  'Omni Academic – Telegram Bot': 'Omni Academic – Telegram Bot',
   'Asynchronous Telegram Supergroup bot for university course management, thread-aware LLM assistance, document parsing, and technical message refactoring.':
     'Telegram bot អសមកាលសម្រាប់ Supergroup ដើម្បីគ្រប់គ្រងមុខវិជ្ជានៅសាកលវិទ្យាល័យ ជំនួយ LLM តាម thread ការវិភាគឯកសារ និងការកែសម្រួលសារបច្ចេកទេស។',
-  'twintech': 'TwinTech – គ្រប់គ្រងសារពើភ័ណ្ឌកុំព្យូទ័រ',
+  'TwinTech – Computer Inventory': 'TwinTech – គ្រប់គ្រងសារពើភ័ណ្ឌកុំព្យូទ័រ',
   'TwinTech is an enterprise-grade computer inventory and service management platform featuring asset tracking, maintenance workflows, role-based access control, and analytics.':
     'TwinTech ជាវេទិកាគ្រប់គ្រងសារពើភ័ណ្ឌកុំព្យូទ័រ និងសេវាកម្មកម្រិតសហគ្រាស មានការតាមដានទ្រព្យសម្បត្តិ លំហូរការងារថែទាំ ការគ្រប់គ្រងសិទ្ធិតាមតួនាទី និងការវិភាគទិន្នន័យ។',
-  'CCOP': 'CCOP – ឱកាសការងារនៅកម្ពុជា',
+  'CCOP – Career Opportunities': 'CCOP – ឱកាសការងារនៅកម្ពុជា',
   'A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships, scholarships, and training programs.':
     'វេទិកាគេហទំព័រដែលប្រមូលឱកាសការងារនៅកម្ពុជាមកកន្លែងតែមួយ ជួយសិស្សនិស្សិត និងអ្នកស្វែងរកការងារ ឱ្យស្វែងរក រក្សាទុក និងដាក់ពាក្យការងារ កម្មសិក្សា អាហារូបករណ៍ និងវគ្គបណ្តុះបណ្តាល។',
-  'notes app': 'Notes App – កម្មវិធីកត់ត្រា',
+  'Notes App': 'Notes App – កម្មវិធីកត់ត្រា',
   'A full-stack Notes application built with ASP.NET Core Web API, Vue 3, TypeScript, Tailwind CSS, Dapper, and SQL Server.':
     'កម្មវិធីកត់ត្រា Full-stack បង្កើតដោយ ASP.NET Core Web API, Vue 3, TypeScript, Tailwind CSS, Dapper និង SQL Server។',
-  'typing master': 'Typing Master – ហាត់វាយអក្សរ',
-  'wedding': 'Wedding – គេហទំព័រអាពាហ៍ពិពាហ៍',
-  'ecommerce project vue': 'E-commerce – Vue និង Spring Boot',
+  'Typing Master': 'Typing Master – ហាត់វាយអក្សរ',
+  'E-commerce – Vue & Spring Boot': 'E-commerce – Vue និង Spring Boot',
   'Build ecommerce webpage using vue with spring boot for ITC':
     'គេហទំព័រលក់ទំនិញអនឡាញ បង្កើតដោយ Vue និង Spring Boot សម្រាប់វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា។',
-  'chess with ai': 'Chess – អុកជាមួយ AI',
+  'Chess with AI': 'Chess – អុកជាមួយ AI',
   'This web-based chess game uses HTML, CSS, and JavaScript to create an interactive experience. It features drag-and-drop gameplay, full rule enforcement, and a basic AI opponent for instant single-player practice.':
     'ល្បែងអុកលើគេហទំព័រ បង្កើតដោយ HTML, CSS និង JavaScript។ មានការអូសទម្លាក់កូនអុក អនុវត្តច្បាប់អុកពេញលេញ និងគូប្រកួត AI សម្រាប់ហាត់លេងម្នាក់ឯងភ្លាមៗ។',
-  'terrain rental': 'Terrain Rental – ប្រព័ន្ធជួលដី',
+  'Terrain Rental': 'Terrain Rental – ប្រព័ន្ធជួលដី',
   'Spring Boot terrain rental management system with MySQL, JPA, REST APIs, and testing.':
     'ប្រព័ន្ធគ្រប់គ្រងការជួលដី បង្កើតដោយ Spring Boot ជាមួយ MySQL, JPA, REST APIs និងការធ្វើតេស្ត។',
-  'valor': 'VALOR – ហាងសម្លៀកបំពាក់បុរសដោយ AI',
+  'VALOR – Men’s Fashion Store': 'VALOR – ហាងសម្លៀកបំពាក់បុរសដោយ AI',
   "VALOR - AI Powered Men's Fashion Ecommerce Platform Built With Flutter And Laravel":
     'VALOR – វេទិកាលក់សម្លៀកបំពាក់បុរសអនឡាញដែលប្រើ AI បង្កើតដោយ Flutter និង Laravel។',
+
+  'Typing practice in the browser to build speed and accuracy.':
+    'ហាត់វាយអក្សរលើគេហទំព័រ ដើម្បីបង្កើនល្បឿន និងភាពត្រឹមត្រូវ។',
+  'Original garden lane-defense game: plant sprouts across five lanes, collect dew, and beat the Mire Monarch over 18 stages. Installable and works offline.':
+    'ហ្គេមការពារសួនច្បារដើម៖ ដាំពន្លកលើផ្លូវប្រាំ ប្រមូលទឹកសន្សើម និងយកឈ្នះ Mire Monarch ក្នុង ១៨ វគ្គ។ អាចដំឡើង និងលេងបានដោយគ្មានអ៊ីនធឺណិត។',
+  'Five-lane monster strategy game: summon beasts, fuse hybrids in the Monster Lab, and break the enemy fort before it breaks yours.':
+    'ហ្គេមយុទ្ធសាស្ត្របិសាចលើផ្លូវប្រាំ៖ ហៅសត្វ បញ្ចូលពូជក្នុង Monster Lab ហើយបំបែកបន្ទាយសត្រូវមុនពេលគេបំបែកបន្ទាយអ្នក។',
+  'Slingshot physics game with 12 campaign stages, a new daily fort, and a level builder that shares your stages as a link.':
+    'ហ្គេមរូបវិទ្យាចំពាមកៅស៊ូ មាន ១២ វគ្គ បន្ទាយថ្មីរាល់ថ្ងៃ និងឧបករណ៍បង្កើតវគ្គដែលចែករំលែកតាមតំណ។',
+  '2048 – Browser & Python': '2048 – លើ Browser និង Python',
+  '2048 three ways: in the browser, in the terminal, and as a pygame window. The browser version has undo and a local leaderboard.':
+    'ហ្គេម 2048 បីបែប៖ លើ browser ក្នុង terminal និងជាផ្ទាំង pygame។ កំណែ browser មានមុខងារត្រឡប់ក្រោយ និងតារាងពិន្ទុ។',
+  'T3 – AI Agent Command Center': 'T3 – មជ្ឈមណ្ឌលបញ្ជា AI Agent',
+  'Local-first command center that runs Claude Code, Antigravity and OpenCode side by side, with parallel clones and one shared memory.':
+    'មជ្ឈមណ្ឌលបញ្ជាដែលដំណើរការលើកុំព្យូទ័រផ្ទាល់ ប្រើ Claude Code, Antigravity និង OpenCode ទន្ទឹមគ្នា ជាមួយ clone ស្របគ្នា និងអង្គចងចាំរួមតែមួយ។',
+  'UserInfoBot – Telegram Bot': 'UserInfoBot – Telegram Bot',
+  'Telegram bot that shows the account details Telegram shares about you. Runs on serverless webhooks, with no polling.':
+    'Telegram bot ដែលបង្ហាញព័ត៌មានគណនីដែល Telegram ចែករំលែកអំពីអ្នក។ ដំណើរការលើ serverless webhook ដោយមិនប្រើ polling។',
+  'Anime Verse – Universe Hub': 'Anime Verse – មជ្ឈមណ្ឌលពិភពអានីមេ',
+  'One portal to my interactive anime encyclopedias, with search across characters, powers and timelines.':
+    'ច្រកតែមួយទៅកាន់សព្វវចនាធិប្បាយអានីមេអន្តរកម្មរបស់ខ្ញុំ ជាមួយការស្វែងរកតួអង្គ ថាមពល និងកាលប្បវត្តិ។',
+  'Interactive encyclopedia of shinobi, clans, tailed beasts and jutsu, with a lineage scroll and a full timeline.':
+    'សព្វវចនាធិប្បាយអន្តរកម្មអំពីស៊ីណូប៊ី ត្រកូល សត្វកន្ទុយ និងជុតស៊ុ ជាមួយតារាងវង្សត្រកូល និងកាលប្បវត្តិពេញលេញ។',
+  'Hunter and Monarch archive with shadows, gates, weapons and a relationship network.':
+    'បណ្ណសារអ្នកប្រមាញ់ និង Monarch មានស្រមោល ច្រកទ្វារ អាវុធ និងបណ្តាញទំនាក់ទំនង។',
+  'Encyclopedia of sorcerers, curses, techniques and domains. Spoiler-safe by default, with a manga switch.':
+    'សព្វវចនាធិប្បាយអំពីគ្រូមន្ត បណ្តាសា បច្ចេកទេស និង domain។ លាក់ការបង្ហើបសាច់រឿងជាមុន ដោយមានប៊ូតុងបើកសម្រាប់ manga។',
+  'Encyclopedia of the Mashle world: students, Divine Visionaries, magic and marks.':
+    'សព្វវចនាធិប្បាយពិភព Mashle៖ សិស្ស Divine Visionary វេទមន្ត និងសញ្ញា។',
+  'Fan encyclopedia of characters, grimoires and Magic Knight squads.':
+    'សព្វវចនាធិប្បាយអ្នកគាំទ្រ អំពីតួអង្គ grimoire និងក្រុម Magic Knight។',
+  'DoNow – Task Management': 'DoNow – គ្រប់គ្រងការងារ',
+  'Project and task manager on Spring Boot microservices: Kanban boards, Google sign-in, and live notifications.':
+    'កម្មវិធីគ្រប់គ្រងគម្រោង និងការងារលើ Spring Boot microservices៖ ក្តារ Kanban ចូលដោយ Google និងការជូនដំណឹងភ្លាមៗ។',
+  'Riel Flow – Salary & Expenses': 'Riel Flow – ប្រាក់ខែ និងចំណាយ',
+  'Self-hosted salary and expense tracker in USD and KHR, with payday budgets and Sankey money-flow charts.':
+    'កម្មវិធីតាមដានប្រាក់ខែ និងចំណាយជាដុល្លារ និងរៀល ដំឡើងលើម៉ាស៊ីនផ្ទាល់ខ្លួន មានថវិកាតាមថ្ងៃបើកប្រាក់ និងតារាង Sankey បង្ហាញលំហូរប្រាក់។',
+  'Future Home – Real Estate': 'Future Home – អចលនទ្រព្យ',
+  'Real estate platform where buyers customise a house, see the price update live, and pay in full or by installments.':
+    'វេទិកាអចលនទ្រព្យដែលអ្នកទិញអាចកែផ្ទះតាមចិត្ត មើលតម្លៃប្រែប្រួលភ្លាមៗ ហើយបង់ពេញ ឬបង់រំលស់។',
+  'RithHub – Project Dashboard': 'RithHub – ផ្ទាំងគ្រប់គ្រងគម្រោង',
+  'Personal dashboard to showcase and manage all my web projects in one place.':
+    'ផ្ទាំងគ្រប់គ្រងផ្ទាល់ខ្លួន សម្រាប់បង្ហាញ និងគ្រប់គ្រងគម្រោងគេហទំព័រទាំងអស់របស់ខ្ញុំនៅកន្លែងតែមួយ។',
 
   /* ── Services ── */
   'title.services': 'តោះ បង្កើតអ្វីមួយ ដែលដំណើរការបានពិតប្រាកដ។',
