@@ -1,13 +1,14 @@
 /* =============================================================
-   RIN NAIRITH — English / Khmer language switch
+   RIN NAIRITH — English / Khmer
    -------------------------------------------------------------
-   English lives in the HTML (so crawlers and no-JS visitors get
-   the full page). Khmer is applied on top by:
-     1. elements with data-i18n="key"  → innerHTML from KM[key]
-     2. any text node whose (trimmed) text is a key in KM
-     3. placeholder / aria-label attributes whose value is a key
-   New DOM (GitHub cards, palette, notifications…) is translated
-   automatically by a MutationObserver while Khmer is active.
+   index.html is the English page; scripts/build-km.js writes the
+   Khmer one (index.km.html) from it with the KM texts below:
+     1. elements with data-i18n="key"  → inner HTML from KM[key]
+     2. any text whose (trimmed) English is a key in KM
+     3. placeholder / aria-label / title values that are a key
+   In the browser this script only translates what other scripts
+   add to the Khmer page (cards, palette, notifications…) and runs
+   the language button. After editing KM, run: npm run build
    ============================================================= */
 'use strict';
 
@@ -17,6 +18,7 @@ const KM = {
   'meta.description': 'RIN Nairith (Nairith Rin) ជាអ្នកអភិវឌ្ឍន៍គេហទំព័រ និងកម្មវិធីនៅភ្នំពេញ ប្រទេសកម្ពុជា។ ខ្ញុំបង្កើតគេហទំព័រ Web App, API និងប្រព័ន្ធអាជីវកម្ម ដោយប្រើ Laravel, Vue.js និង PHP។',
 
   /* ── Navigation ── */
+  'Skip to main content': 'រំលងទៅមាតិកាចម្បង',
   'Home': 'ទំព័រដើម',
   'About': 'អំពីខ្ញុំ',
   'Skills': 'ជំនាញ',
@@ -365,154 +367,85 @@ const KM_TYPING_ROLES = [
 ];
 
 const I18N = (() => {
-  const SKIP = 'script, style, pre, code, kbd, textarea, .typing-text, [data-i18n], [data-no-i18n]';
+  const SKIP = 'script, style, pre, code, kbd, textarea, .typing-text, [data-no-i18n]';
   const ATTRS = ['placeholder', 'aria-label', 'title'];
+  const ATTR_SEL = ATTRS.map(a => `[${a}]`).join(',');
+  const CASE_LINK = 'a[href^="projects/"]';
   const norm = s => s.replace(/\s+/g, ' ').trim();
 
-  let lang = 'en';
-  const textOrig = new Map();   // Text node → original English value
-  const attrOrig = new Map();   // Element → { attr: original }
-  const htmlOrig = new Map();   // [data-i18n] element → original innerHTML
-  let observer = null;
-  let original = null;          // English <title> / description
-
+  const lang = document.documentElement.lang === 'km' ? 'km' : 'en';
   const t = en => (lang === 'km' && KM[en]) || en;
 
   function translateText(node) {
-    if (textOrig.has(node)) return;
-    const key = norm(node.nodeValue);
-    const km = key && KM[key];
-    if (!km) return;
-    const parent = node.parentElement;
-    if (!parent || parent.closest(SKIP)) return;
-    textOrig.set(node, node.nodeValue);
-    const lead = node.nodeValue.match(/^\s*/)[0];
-    const trail = node.nodeValue.match(/\s*$/)[0];
-    node.nodeValue = lead + km + trail;
+    const km = KM[norm(node.nodeValue)];
+    if (!km || !node.parentElement || node.parentElement.closest(SKIP)) return;
+    node.nodeValue = node.nodeValue.match(/^\s*/)[0] + km + node.nodeValue.match(/\s*$/)[0];
   }
 
-  function translateAttrs(el) {
+  function translateElement(el) {
     ATTRS.forEach(a => {
-      const v = el.getAttribute(a);
-      const km = v && KM[norm(v)];
-      if (!km) return;
-      const saved = attrOrig.get(el) || {};
-      if (a in saved) return;
-      saved[a] = v;
-      attrOrig.set(el, saved);
-      el.setAttribute(a, km);
+      const km = el.hasAttribute(a) && KM[norm(el.getAttribute(a))];
+      if (km) el.setAttribute(a, km);
     });
-  }
-
-  // Case-study links → Khmer versions (projects/x.html → projects/x.km.html)
-  const CASE_LINK = 'a[href*="projects/"][href$=".html"]';
-  function localizeLink(a) {
-    const href = a.getAttribute('href');
-    if (!/(^|\/)projects\/[\w-]+\.html$/.test(href) || /\.km\.html$/.test(href)) return;
-    const saved = attrOrig.get(a) || {};
-    if ('href' in saved) return;
-    saved.href = href;
-    attrOrig.set(a, saved);
-    a.setAttribute('href', href.replace(/\.html$/, '.km.html'));
-  }
-
-  function translateKeyed(el) {
-    if (htmlOrig.has(el)) return;
-    const km = KM[el.dataset.i18n];
-    if (!km) return;
-    htmlOrig.set(el, el.innerHTML);
-    el.innerHTML = km;
-    if (el.matches('.section-title') && typeof splitTitleWords === 'function') splitTitleWords(el);
+    // Case studies have their own Khmer pages (x.html → x.km.html)
+    if (el.matches(CASE_LINK)) {
+      el.setAttribute('href', el.getAttribute('href').replace(/(\/[\w-]+)\.html$/, '$1.km.html'));
+    }
   }
 
   function translateTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { translateText(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE) return;
-    if (root.matches?.('[data-i18n]')) translateKeyed(root);
-    root.querySelectorAll?.('[data-i18n]').forEach(translateKeyed);
-    if (root.matches?.(ATTRS.map(a => `[${a}]`).join(','))) translateAttrs(root);
-    root.querySelectorAll?.(ATTRS.map(a => `[${a}]`).join(',')).forEach(translateAttrs);
-    if (root.matches?.(CASE_LINK)) localizeLink(root);
-    root.querySelectorAll?.(CASE_LINK).forEach(localizeLink);
+    [root, ...root.querySelectorAll(`${ATTR_SEL}, ${CASE_LINK}`)].forEach(translateElement);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(translateText);
   }
 
-  function restore() {
-    textOrig.forEach((v, node) => { node.nodeValue = v; });
-    textOrig.clear();
-    attrOrig.forEach((saved, el) => Object.entries(saved).forEach(([a, v]) => el.setAttribute(a, v)));
-    attrOrig.clear();
-    htmlOrig.forEach((html, el) => {
-      el.innerHTML = html;
-      if (el.matches('.section-title') && typeof splitTitleWords === 'function') splitTitleWords(el);
-    });
-    htmlOrig.clear();
+  /* The other language is another page: keep the filter, page and place on screen */
+  const PLACE_KEY = 'lang-place';
+
+  function switchLanguage() {
+    const next = lang === 'km' ? 'en' : 'km';
+    const section = [...document.querySelectorAll('section[id]')].filter(s => s.getBoundingClientRect().top <= 80).pop();
+    try {
+      localStorage.setItem('lang', next);
+      if (section) sessionStorage.setItem(PLACE_KEY, JSON.stringify({ id: section.id, y: section.getBoundingClientRect().top }));
+    } catch { /* storage blocked: the page opens at the top */ }
+    const params = new URLSearchParams(location.search);
+    params.delete('lang');
+    if (next === 'en') params.set('lang', 'en');
+    const query = params.toString();
+    location.href = (next === 'km' ? 'index.km.html' : './') + (query ? `?${query}` : '');
   }
 
-  function setMeta() {
-    const desc = document.querySelector('meta[name="description"]');
-    if (!original) original = { title: document.title, desc: desc?.content };
-    document.title = lang === 'km' ? KM['meta.title'] : original.title;
-    if (desc) desc.content = lang === 'km' ? KM['meta.description'] : original.desc;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      const url = new URL(canonical.href);
-      if (lang === 'km') url.searchParams.set('lang', 'km');
-      else url.searchParams.delete('lang');
-      canonical.href = url.toString();
-    }
-  }
-
-  function setUrl() {
-    const url = new URL(location.href);
-    if (lang === 'km') url.searchParams.set('lang', 'km');
-    else url.searchParams.delete('lang');
-    history.replaceState(history.state, '', url);
-  }
-
-  function paintToggle() {
-    const btn = document.getElementById('lang-toggle');
-    if (!btn) return;
-    btn.dataset.active = lang;
-    btn.setAttribute('aria-label', lang === 'km' ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ (Switch to Khmer)');
-    btn.setAttribute('aria-pressed', String(lang === 'km'));
-  }
-
-  function set(next, { persist = true } = {}) {
-    next = next === 'km' ? 'km' : 'en';
-    const changed = next !== lang;
-    if (lang === 'km') { observer?.disconnect(); restore(); }
-    lang = next;
-    document.documentElement.lang = lang;
-    if (lang === 'km') {
-      translateTree(document.body);
-      observer = observer || new MutationObserver(muts => {
-        muts.forEach(m => m.addedNodes.forEach(translateTree));
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
-    setMeta();
-    paintToggle();
-    if (persist) {
-      try { localStorage.setItem('lang', lang); } catch { /* storage blocked */ }
-      setUrl();
-    }
-    if (changed) document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+  function restorePlace() {
+    let place = null;
+    try {
+      place = JSON.parse(sessionStorage.getItem(PLACE_KEY));
+      sessionStorage.removeItem(PLACE_KEY);
+    } catch { /* nothing saved */ }
+    const section = place && document.getElementById(place.id);
+    if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - place.y, behavior: 'instant' });
   }
 
   function init() {
-    let initial = new URLSearchParams(location.search).get('lang');
-    if (!initial) { try { initial = localStorage.getItem('lang'); } catch { /* ignore */ } }
-    if (!initial) initial = (navigator.language || '').toLowerCase().startsWith('km') ? 'km' : 'en';
-    set(initial, { persist: false });
-    if (lang === 'km') setUrl();
-    document.getElementById('lang-toggle')?.addEventListener('click', () => set(lang === 'km' ? 'en' : 'km'));
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.delete('lang');
+      history.replaceState(history.state, '', url);
+    }
+    if (lang === 'km') {
+      try { localStorage.setItem('lang', 'km'); } catch { /* storage blocked */ }
+      new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(translateTree)))
+        .observe(document.body, { childList: true, subtree: true });
+    }
+    document.getElementById('lang-toggle')?.addEventListener('click', switchLanguage);
+    window.addEventListener('load', restorePlace, { once: true });
   }
 
-  return { init, set, t, get lang() { return lang; }, typingRoles: () => (lang === 'km' ? KM_TYPING_ROLES : null) };
+  return { init, t, lang, typingRoles: () => (lang === 'km' ? KM_TYPING_ROLES : null) };
 })();
 
 window.I18N = I18N;

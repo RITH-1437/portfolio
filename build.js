@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const buildKhmerPage = require('./scripts/build-km');
 
 const root = __dirname;
 const outputDir = path.join(root, 'dist');
@@ -235,9 +236,12 @@ function copyDirWithMinification(srcDir, destDir, relPrefix = '') {
 
 fs.mkdirSync(outputDir, { recursive: true });
 
-// Copy the main HTML file
-fs.copyFileSync(path.join(root, 'index.html'), path.join(outputDir, 'index.html'));
-console.log('✓ Copied index.html');
+// Write the Khmer home page from index.html, then copy both
+buildKhmerPage();
+for (const file of ['index.html', 'index.km.html']) {
+    fs.copyFileSync(path.join(root, file), path.join(outputDir, file));
+    console.log(`✓ Copied ${file}`);
+}
 
 // Minify root CSS into dist/ (page scripts live in js/, minified below)
 for (const file of ['styles.css']) {

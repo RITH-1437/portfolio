@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "lang", "value": "km" }],
+      "destination": "/index.km.html",
+      "permanent": true
+    }
+  ]
+}

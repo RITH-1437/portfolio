@@ -194,7 +194,6 @@
   navBtn?.addEventListener('click', toggle);
   minBtn.addEventListener('click', () => setOpen(false, { focus: true }));
   fab.addEventListener('click', () => setOpen(true, { focus: true }));
-  document.addEventListener('langchange', paint);
 
   // Only show anything once we know the song file is there.
   fetch(SRC, { method: 'HEAD' })

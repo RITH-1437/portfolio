@@ -78,7 +78,6 @@ function initNavbar() {
   sizePill();
   window.addEventListener('resize', throttle(sizePill, 150));
   document.fonts?.ready.then(sizePill);
-  document.addEventListener('langchange', () => requestAnimationFrame(sizePill));
 
   /* Scroll: add .scrolled class + active section highlight */
   const onScroll = throttle(() => {
@@ -196,15 +195,11 @@ function initTyping() {
   const chars = s => (seg ? [...seg.segment(s)].map(x => x.segment) : [...s]);
 
   if (!el || prefersReducedMotion) {
-    if (el) {
-      el.textContent = roles()[0];
-      document.addEventListener('langchange', () => { el.textContent = roles()[0]; });
-    }
+    if (el) el.textContent = roles()[0];
     return;
   }
 
   let ri = 0, ci = 0, deleting = false;
-  document.addEventListener('langchange', () => { ci = 0; deleting = false; });
 
   const tick = () => {
     const list = roles();
@@ -402,6 +397,19 @@ function renderGitHubStats(repos) {
   obs.observe(box);
 }
 
+/* "yesterday", "3 days ago"… Khmer is written out here because browsers often
+   ship without Khmer date words and would show English instead. */
+function timeAgo(days) {
+  const months = Math.round(days / 30);
+  if (window.I18N?.lang === 'km') {
+    if (days === 0) return 'ថ្ងៃនេះ';
+    if (days === 1) return 'ម្សិលមិញ';
+    return days < 45 ? `${days} ថ្ងៃមុន` : `${months} ខែមុន`;
+  }
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  return days < 45 ? rtf.format(-days, 'day') : rtf.format(-months, 'month');
+}
+
 /* "Latest push: Bloom Brigade, yesterday" */
 function renderLatestPush(repos) {
   const line = $('#gh-latest');
@@ -410,17 +418,11 @@ function renderLatestPush(repos) {
   const days = Math.min(0, Math.round((Date.parse(repo.pushed_at) - Date.now()) / 864e5));
   const link = $('a', line);
   const time = $('time', line);
-  const paintTime = () => {
-    const rtf = new Intl.RelativeTimeFormat(window.I18N?.lang || 'en', { numeric: 'auto' });
-    time.textContent = days > -45 ? rtf.format(days, 'day') : rtf.format(Math.round(days / 30), 'month');
-  };
   link.textContent = repoTitle(repo).split(' – ')[0];
   link.href = safeHttpUrl(repo.html_url);
   time.dateTime = repo.pushed_at;
-  paintTime();
+  time.textContent = timeAgo(-days);
   line.hidden = false;
-  if (!line.dataset.bound) document.addEventListener('langchange', () => renderLatestPush(storedRepos().repos));
-  line.dataset.bound = '1';
 }
 
 /* Strip under the hero: the most recently pushed projects, scrolling past */
@@ -1019,8 +1021,7 @@ function initCursor() {
 /* =============================================================
    MOTION — word reveals, count-up, tilt, spotlight, magnetic buttons
    ============================================================= */
-/* Split a section title's text into word spans so they can rise in one by one.
-   Safe to call again after the title's text changes (e.g. language switch). */
+/* Split a section title's text into word spans so they can rise in one by one */
 function splitTitleWords(title) {
   title.dataset.split = '1';
   let i = title.querySelectorAll('.word-inner').length;

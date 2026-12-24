@@ -10,9 +10,21 @@
     <meta name="author" content="RIN Nairith" />
     <meta name="robots" content="index, follow" />
     <meta name="keywords" content="RIN Nairith, Nairith Rin, web developer Cambodia, software developer Phnom Penh, website development Cambodia, web app development, API development, Laravel developer, Vue.js developer, PHP developer, business system development, freelance web developer Cambodia" />
+    <!-- Khmer readers go to the Khmer page; ?lang=en always stays here -->
+    <script data-en-only>
+      (function () {
+        var params = new URLSearchParams(location.search), lang = params.get('lang');
+        if (!lang) { try { lang = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ } }
+        if (!lang) lang = (navigator.language || '').toLowerCase().slice(0, 2);
+        if (lang !== 'km') return;
+        params.delete('lang');
+        var query = params.toString();
+        location.replace('index.km.html' + (query ? '?' + query : '') + location.hash);
+      })();
+    </script>
     <link rel="canonical" href="https://rin-nairith.vercel.app/" />
     <link rel="alternate" hreflang="en" href="https://rin-nairith.vercel.app/" />
-    <link rel="alternate" hreflang="km" href="https://rin-nairith.vercel.app/?lang=km" />
+    <link rel="alternate" hreflang="km" href="https://rin-nairith.vercel.app/index.km.html" />
     <link rel="alternate" hreflang="x-default" href="https://rin-nairith.vercel.app/" />
 
     <!-- Open Graph / Facebook -->

@@ -4,16 +4,16 @@
   <url>
     <loc>https://rin-nairith.vercel.app/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rin-nairith.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="km" href="https://rin-nairith.vercel.app/?lang=km" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://rin-nairith.vercel.app/index.km.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rin-nairith.vercel.app/" />
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rin-nairith.vercel.app/?lang=km</loc>
+    <loc>https://rin-nairith.vercel.app/index.km.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rin-nairith.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="km" href="https://rin-nairith.vercel.app/?lang=km" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://rin-nairith.vercel.app/index.km.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rin-nairith.vercel.app/" />
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>

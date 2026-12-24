@@ -77,7 +77,6 @@
   layout();
   window.addEventListener('resize', layout);
   document.fonts?.ready.then(layout);
-  document.addEventListener('langchange', () => requestAnimationFrame(layout));
 
   /* ---------- drawing ---------- */
   function render() {
