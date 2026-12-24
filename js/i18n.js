@@ -86,7 +86,7 @@ const KM = {
 
   /* ── Experience ── */
   'title.experience': 'ដំណើរអាជីព',
-  'Present': 'បច្ចុប្បន្ន',
+  'Aug 2026 – Present': 'សីហា 2026 – បច្ចុប្បន្ន',
   'Building and maintaining software solutions, developing web applications, and collaborating with cross-functional teams to deliver high-quality products in a production environment.':
     'បង្កើត និងថែទាំដំណោះស្រាយកម្មវិធី អភិវឌ្ឍកម្មវិធីគេហទំព័រ និងសហការជាមួយក្រុមការងារផ្សេងៗ ដើម្បីផ្តល់ផលិតផលដែលមានគុណភាពខ្ពស់ក្នុងបរិយាកាសប្រើប្រាស់ជាក់ស្តែង។',
   'Web Applications': 'កម្មវិធីគេហទំព័រ',
