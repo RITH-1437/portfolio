@@ -248,8 +248,8 @@ for (const file of ['styles.css']) {
     }
 }
 
-// Copy static root metadata files
-for (const file of ['robots.txt', 'sitemap.xml']) {
+// Copy static root files: search metadata and the CV download
+for (const file of ['robots.txt', 'sitemap.xml', 'rin_nairith_cv.pdf']) {
     const srcPath = path.join(root, file);
     if (fs.existsSync(srcPath)) {
         fs.copyFileSync(srcPath, path.join(outputDir, file));
